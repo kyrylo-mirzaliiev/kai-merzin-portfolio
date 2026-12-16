@@ -60,6 +60,31 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 .chrome{color:#E1252E;text-shadow:0 0 40px #E1252E40}
 .lime-top{background:linear-gradient(180deg,#DFF15A 0,#2A0F24 200px) #2A0F24;background:linear-gradient(in oklab 180deg,#DFF15A 0,#2A0F24 200px) #2A0F24}
 .lime-bottom{background:linear-gradient(0deg,#DFF15A 0,#2A0F24 200px) #2A0F24;background:linear-gradient(in oklab 0deg,#DFF15A 0,#2A0F24 200px) #2A0F24}
+.how{--acc:#DFF15A;margin-top:22px;color:inherit}
+.how>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;border:1.5px solid currentColor;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;user-select:none;transition:background .3s,color .3s,border-color .3s}
+.how>summary::-webkit-details-marker{display:none}
+.how>summary:hover,.how[open]>summary{background:var(--acc);border-color:var(--acc);color:#1A0A16}
+.how-plus{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1A0A16;font-size:18px;font-weight:600;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.how>summary:hover .how-plus,.how[open] .how-plus{background:#1A0A16;color:var(--acc)}
+.how[open] .how-plus{transform:rotate(45deg)}
+.how-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.2fr) minmax(0,.9fr);gap:28px;margin-top:18px;padding:28px;border-radius:20px;border:1px solid #FFFFFF26;background:#FFFFFF0A;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:howIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes howIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.how-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.how-lbl{display:block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.how-task,.how-res p{margin:0;font-size:15px;line-height:1.5}
+.how-tools{display:flex;flex-wrap:wrap;gap:6px}
+.how-tools span{padding:6px 11px;border-radius:999px;border:1px solid #FFFFFF33;font-size:12px;font-weight:600}
+.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;min-width:0}
+.how-steps li{padding-top:14px;border-top:1px solid #FFFFFF26;min-width:0}
+.how-n{display:block;font-size:12px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.how-steps b{display:block;margin:6px 0 6px;font-size:16px}
+.how-steps p{margin:0;font-size:14px;line-height:1.5;opacity:.82}
+.how-res{min-width:0}
+.how-res p.how-ai{margin-top:16px;font-size:12.5px;opacity:.65}
+.how-light .how-body{border-color:#2A0F2426;background:#2A0F240A}
+.how-red{--acc:#E1252E}
+.how-pv{--acc:#DDEB46}
+@media (prefers-reduced-motion:reduce){.how-body{animation:none}.how-plus,.how>summary{transition:none}}
 .sec-p{grid-column:2}
 .halves .half{container-type:inline-size}
 .halves .halft{font-size:clamp(24px,10.5cqi,60px) !important;overflow-wrap:anywhere;hyphens:manual}
@@ -95,6 +120,7 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 .intro{animation:kIn .8s cubic-bezier(.16,1,.3,1) both}.i0{animation-delay:.05s}.i2{animation-delay:.7s}.i3{animation:kIn 1.2s cubic-bezier(.16,1,.3,1) .45s both}.i4{animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.ctc .ico,.ctc,.ctc .arr,.half,.halft,.harr,.pvl,.tab,.pv-cta,.pv-cta span,.lang button{transition:none}.half:hover .halft{transform:none}.ln,.intro,.i3{animation:none}}
 @container page (max-width:1024px){
+.how-body{grid-template-columns:1fr 1fr}.how-steps{grid-column:1/-1;order:2}.how-res{order:3;grid-column:1/-1}
 .hdr{flex-wrap:wrap}.hdr-r{flex-wrap:wrap;gap:12px 24px !important}
 .sec-p{grid-column:auto}
 .ct{grid-template-columns:repeat(3,minmax(0,1fr))}.ctc-phone{grid-column:1/-1}.mail{width:auto;height:auto}
@@ -104,6 +130,7 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 .lime-top,.lime-top-pad{padding-top:220px !important}.lime-bottom{padding-bottom:220px !important}
 }
 @container page (max-width:700px){
+.how-body{grid-template-columns:1fr;padding:20px;gap:22px}.how-steps{grid-template-columns:1fr}
 .tabs{flex-wrap:wrap;overflow:visible}
 .hdr-r{flex-wrap:wrap;gap:12px 20px !important}
 .ct{grid-template-columns:1fr}.ctc{min-height:0;gap:14px;min-width:0}
@@ -207,11 +234,24 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 </div>
 </section>
 
-<section id="steikon" class="metal sec lime-top-pad" style="padding: 260px 0 100px; color: #F2F0EE;">
+<section id="steikon" class="metal sec lime-top-pad" style="padding: 260px 0 100px; color: #F2F0EE; background-color: #dff15a">
 <div class="stack-md" style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; padding: 0 clamp(16px, 3.6cqi, 52px) 40px;">
 <div style="grid-column: 1 / -1; min-width: 0;"><span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E0323C;">01 · {{t.stEyebrow}}</span>
 <h3 class="wide chrome" style="margin: 14px 0 0; font-weight: 900; font-size: clamp(52px, 9.6cqi, 150px); line-height: 0.86; letter-spacing: -0.04em; text-transform: uppercase;">Steikon</h3></div>
 <p class="sec-p" style="margin: 0; max-width: 46ch; font-size: clamp(16px, 1.35cqi, 19px); line-height: 1.5; color: #CFCBC8;">{{t.stIntro}}</p>
+</div>
+<div style="position: relative; padding: 0 clamp(16px, 3.6cqi, 52px) 40px;">
+<details class="how how-red" style="">
+<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
+<div class="how-body">
+<div class="how-side">
+<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.steikon.task}}</p></div>
+<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.steikon.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
+</div>
+<ol class="how-steps"><sc-for list="{{proc.steikon.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
+<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.steikon.result}}</p><p class="how-ai">{{t.aiNote}}</p></div>
+</div>
+</details>
 </div>
 <div style="position: relative; height: 1px; margin: 0 clamp(16px, 3.6cqi, 52px) 36px; background: linear-gradient(90deg, #FFFFFF00, #C8161F80, #FFFFFF00);"></div>
 <div style="position: relative;">
@@ -254,6 +294,19 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 <div id="web" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 clamp(16px, 3.6cqi, 52px) 28px; padding-bottom: 16px; border-bottom: 1.5px solid #F4F2EC30;">
 <span class="cond" style="font-size: 22px; font-weight: 800; text-transform: uppercase; color: #DFF15A;">{{t.rdH}}</span><span style="font-size: 13px; color: #CFC6CC;">odyag.komplekt.ua</span>
 </div>
+<div style="padding: 0 clamp(16px, 3.6cqi, 52px) 36px; margin-top: -8px;">
+<details class="how" style="">
+<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
+<div class="how-body">
+<div class="how-side">
+<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.home.task}}</p></div>
+<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.home.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
+</div>
+<ol class="how-steps"><sc-for list="{{proc.home.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
+<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.home.result}}</p><p class="how-ai">{{t.aiNote}}</p></div>
+</div>
+</details>
+</div>
 <div class="two stack-md" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 44px; align-items: center; padding: 0 clamp(16px, 3.6cqi, 52px);">
 <div class="ba" ref="{{setBA}}" onPointerDown="{{baDown}}" onPointerMove="{{baMove}}" onPointerUp="{{baUp}}" onPointerCancel="{{baUp}}" style="position: relative; aspect-ratio: 3 / 2; max-width: 100%; margin: 0; border-radius: 22px; overflow: hidden; background: #3A1A33; cursor: ew-resize; touch-action: pan-y; user-select: none;">
 <img src="img/fcf6895f34155d6fb926c3af97d8c18e.webp" alt="{{t.baAfterAlt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;">
@@ -286,6 +339,19 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 </div>
 </div>
 
+<div>
+<details class="how how-pv" style="">
+<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
+<div class="how-body">
+<div class="how-side">
+<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.pv.task}}</p></div>
+<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.pv.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
+</div>
+<ol class="how-steps"><sc-for list="{{proc.pv.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
+<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.pv.result}}</p><p class="how-ai">{{t.aiNote}}</p></div>
+</div>
+</details>
+</div>
 <div class="pv-body">
 <div style="min-width: 0;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
@@ -333,6 +399,19 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 
 <section id="flyers" class="sec lime-bottom" style="padding: 100px 0 250px; color: #F4F2EC;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 clamp(16px, 3.6cqi, 52px) 28px; padding-bottom: 16px; border-bottom: 1.5px solid #F4F2EC30;"><span class="cond" style="font-size: 22px; font-weight: 800; text-transform: uppercase; color: #DFF15A;">{{t.flyH}}</span><span style="font-size: 13px; color: #CFC6CC;">{{t.flySub}}</span></div>
+<div style="padding: 0 clamp(16px, 3.6cqi, 52px) 36px; margin-top: -8px;">
+<details class="how" style="">
+<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
+<div class="how-body">
+<div class="how-side">
+<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.flyers.task}}</p></div>
+<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.flyers.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
+</div>
+<ol class="how-steps"><sc-for list="{{proc.flyers.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
+<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.flyers.result}}</p><p class="how-ai">{{t.aiNote}}</p></div>
+</div>
+</details>
+</div>
 <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; padding: 0 clamp(16px, 3.6cqi, 52px); margin-bottom: 0;">
 <sc-for list="{{flyers}}" as="f" hint-placeholder-count="4">
 <figure style="margin: 0; min-width: 0;">
@@ -345,6 +424,19 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 <div><span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #DFF15A;">03</span>
 <h3 class="wide" style="margin: 14px 0 0; font-weight: 900; font-size: clamp(32px, 4.6cqi, 68px); line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; color: #DFF15A;">{{t.concepts}}</h3></div>
 <span style="font-size: 13px; color: #CFC6CC;">{{t.homepages}}</span>
+</div>
+<div style="padding: 0 clamp(16px, 3.6cqi, 52px) 36px;">
+<details class="how" style="">
+<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
+<div class="how-body">
+<div class="how-side">
+<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.concepts.task}}</p></div>
+<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.concepts.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
+</div>
+<ol class="how-steps"><sc-for list="{{proc.concepts.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
+<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.concepts.result}}</p><p class="how-ai">{{t.aiNote}}</p></div>
+</div>
+</details>
 </div>
 <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; padding: 0 clamp(16px, 3.6cqi, 52px);">
 <sc-for list="{{sites}}" as="s" hint-placeholder-count="10">
@@ -383,6 +475,12 @@ a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
 const DEFAULT_LANG = 'en';
 const T = {
   en: {
+    howBtn: "How I made it",
+    taskL: "Task",
+    toolsL: "Tools",
+    resultL: "Result",
+    aiNote: "AI tools help me move faster: quick backgrounds, variations and tests. Composition, typography and every final decision are mine.",
+    proc: {"steikon": {"task": "Give my metal band one look that works on vinyl, in the subway and on a club wall.", "steps": [["Mood", "I start from the music: lyrics, tempo and the bands we love. I collect a board of old metal covers, posters and textures."], ["Logo first", "The new logo sets the tone: sharp, symmetric and readable from far away, even in black and white."], ["Artwork", "I build the cover and posters in Photoshop. AI (Gemini) helps me test backgrounds and textures quickly; composition, type and retouch I do by hand."], ["Real-world check", "Every piece goes into mockups (vinyl, subway, street wall) to check scale and legibility before print."]], "tools": ["Photoshop", "Illustrator", "Figma", "Gemini", "Mockups"], "result": "One visual system for the album, merch and every gig poster."}, "home": {"task": "The old homepage was crowded: banners, small text and no clear way to the catalogue.", "steps": [["Audit", "I listed what the homepage must do: show the brand, the hero products and lead to the catalogue."], ["Structure", "Wireframe in Figma: one strong headline, two hero products, a shorter menu."], ["Visual", "Real product photos retouched in Photoshop, a strict grid and the brand green."], ["Before / after", "Same screen size before and after, so the difference is easy to judge."]], "tools": ["Figma", "Photoshop"], "result": "A calmer page with one clear path: see the product, open the catalogue."}, "pv": {"task": "Shops get the same supplier photos as their competitors, so the product looks the same everywhere.", "steps": [["Facts first", "I read the spec sheet and pick 3–4 features that matter to the buyer: toe cap, sole, insulation, reflective tape."], ["Background", "Based on the product I create a fitting background, found or generated with AI, that shows where it is used."], ["Layout in Figma", "Callouts, numbers and a short headline on a fixed grid, so a whole range looks like one system."], ["Finish in Photoshop", "Cut-out, shadows, colour match and export for the shop and marketplaces."]], "tools": ["Figma", "Photoshop", "Gemini"], "result": "A product image that explains itself in a few seconds."}, "flyers": {"task": "Seasonal B2B offers for Komplekt and the Kombez stores: one design, two brand versions.", "steps": [["Product & offer", "I start from the product: what is sold, to whom, and what the price or bonus is."], ["Scene", "I create or find a background that fits the product: snow for winter workwear, a site for safety boots. AI speeds up this step."], ["Layout in Figma", "Big headline, product, 3–4 benefits, price and contacts. Then I swap colours and logo for the second brand."], ["Print-ready", "Retouch and colour in Photoshop, export for print and messengers, and a mockup for the presentation."]], "tools": ["Figma", "Photoshop", "Gemini", "Mockups"], "result": "4 campaigns × 2 brands, built as one system."}, "concepts": {"task": "Practice and research: how could workwear brands look with a cleaner, more modern homepage?", "steps": [["Research", "I study the brand’s current site and its competitors in Europe and Ukraine."], ["Concept", "One idea per brand: the main message and the order of the blocks."], ["Design", "Full homepage in Figma: grid, type, components. Images prepared in Photoshop, some backgrounds generated with AI."], ["Presentation", "Exported as a full-length screen and placed into device mockups."]], "tools": ["Figma", "Photoshop", "Gemini", "Mockups"], "result": "10 homepages that show how I think about structure, not only style."}},
     steikonToc: 'Steikon', komplektToc: 'Komplekt', conceptsToc: 'Website concepts',
     stCount: '5 works', stDesc: 'Album cover, logo redesign and gig posters for my metal band.', stEyebrow: 'Band artwork',
     stIntro: 'STEIKON is my metal band. I make all of its visuals: the album cover, the logo and the posters for our shows.',
@@ -446,6 +544,12 @@ const T = {
     ctWrite: 'Message me', ctFollow: 'Follow', ctCall: 'Call me', ctHours1: '8:00–24:00 Munich time', ctHours2: '9:00–01:00 Kyiv time'
   },
   de: {
+    howBtn: "So ist es entstanden",
+    taskL: "Aufgabe",
+    toolsL: "Tools",
+    resultL: "Ergebnis",
+    aiNote: "KI-Tools helfen mir, schneller zu arbeiten: schnelle Hintergründe, Varianten und Tests. Komposition, Typografie und jede finale Entscheidung treffe ich selbst.",
+    proc: {"steikon": {"task": "Meiner Metal-Band einen Look geben, der auf Vinyl, in der U-Bahn und an der Clubwand funktioniert.", "steps": [["Stimmung", "Ich starte bei der Musik: Texte, Tempo, unsere Vorbilder. Dazu sammle ich alte Metal-Cover, Plakate und Texturen."], ["Zuerst das Logo", "Das neue Logo gibt den Ton an: scharf, symmetrisch und auch schwarz-weiß aus der Ferne lesbar."], ["Artwork", "Cover und Plakate baue ich in Photoshop. KI (Gemini) hilft beim schnellen Testen von Hintergründen und Texturen; Komposition, Schrift und Retusche mache ich selbst."], ["Realitätscheck", "Jede Arbeit kommt in Mockups (Vinyl, U-Bahn, Wand), um Größe und Lesbarkeit vor dem Druck zu prüfen."]], "tools": ["Photoshop", "Illustrator", "Figma", "Gemini", "Mockups"], "result": "Ein visuelles System für Album, Merch und jedes Konzertplakat."}, "home": {"task": "Die alte Startseite war überladen: Banner, kleine Schrift und kein klarer Weg zum Katalog.", "steps": [["Analyse", "Ich habe festgelegt, was die Startseite leisten muss: Marke zeigen, Top-Produkte zeigen, zum Katalog führen."], ["Struktur", "Wireframe in Figma: eine starke Headline, zwei Top-Produkte, ein kürzeres Menü."], ["Gestaltung", "Echte Produktfotos, in Photoshop retuschiert, ein strenges Raster und das Markengrün."], ["Vorher / Nachher", "Gleiche Bildschirmgröße vorher und nachher, damit der Unterschied gut sichtbar ist."]], "tools": ["Figma", "Photoshop"], "result": "Eine ruhigere Seite mit einem klaren Weg: Produkt sehen, Katalog öffnen."}, "pv": {"task": "Shops bekommen dieselben Lieferantenfotos wie die Konkurrenz, das Produkt sieht überall gleich aus.", "steps": [["Erst die Fakten", "Ich lese das Datenblatt und wähle 3–4 Merkmale, die für Käufer zählen: Zehenkappe, Sohle, Isolierung, Reflexstreifen."], ["Hintergrund", "Passend zum Produkt erstelle ich einen Hintergrund, gefunden oder mit KI generiert, der den Einsatzort zeigt."], ["Layout in Figma", "Hinweise, Nummern und eine kurze Headline auf festem Raster, damit das ganze Sortiment wie ein System wirkt."], ["Finish in Photoshop", "Freistellen, Schatten, Farbabgleich und Export für Shop und Marktplätze."]], "tools": ["Figma", "Photoshop", "Gemini"], "result": "Ein Produktbild, das sich in wenigen Sekunden selbst erklärt."}, "flyers": {"task": "Saisonale B2B-Angebote für Komplekt und die Kombez-Filialen: ein Design, zwei Markenversionen.", "steps": [["Produkt & Angebot", "Ich starte beim Produkt: was verkauft wird, an wen, und welcher Preis oder Bonus gilt."], ["Szene", "Ich erstelle oder finde einen passenden Hintergrund: Schnee für Winterkleidung, eine Baustelle für Sicherheitsschuhe. KI beschleunigt diesen Schritt."], ["Layout in Figma", "Große Headline, Produkt, 3–4 Vorteile, Preis und Kontakte. Danach tausche ich Farben und Logo für die zweite Marke."], ["Druckfertig", "Retusche und Farbe in Photoshop, Export für Druck und Messenger, dazu ein Mockup für die Präsentation."]], "tools": ["Figma", "Photoshop", "Gemini", "Mockups"], "result": "4 Kampagnen × 2 Marken, als ein System gebaut."}, "concepts": {"task": "Übung und Recherche: Wie könnten Marken für Arbeitskleidung mit einer klareren, moderneren Startseite aussehen?", "steps": [["Recherche", "Ich analysiere die aktuelle Website der Marke und ihre Wettbewerber in Europa und der Ukraine."], ["Konzept", "Eine Idee pro Marke: die Kernbotschaft und die Reihenfolge der Blöcke."], ["Design", "Komplette Startseite in Figma: Raster, Schrift, Komponenten. Bilder in Photoshop vorbereitet, manche Hintergründe mit KI generiert."], ["Präsentation", "Als Screen in voller Länge exportiert und in Geräte-Mockups gesetzt."]], "tools": ["Figma", "Photoshop", "Gemini", "Mockups"], "result": "10 Startseiten, die zeigen, wie ich über Struktur denke, nicht nur über Stil."}},
     steikonToc: 'Steikon', komplektToc: 'Komplekt', conceptsToc: 'Webseiten-Konzepte',
     stCount: '5 Arbeiten', stDesc: 'Albumcover, Logo-Redesign und Konzertplakate für meine Metal-Band.', stEyebrow: 'Band-Artwork',
     stIntro: 'STEIKON ist meine Metal-Band. Ich gestalte alle visuellen Inhalte: das Albumcover, das Logo und die Plakate für unsere Konzerte.',
@@ -509,6 +613,12 @@ const T = {
     ctWrite: 'Nachricht senden', ctFollow: 'Folgen', ctCall: 'Anrufen', ctHours1: '8:00–24:00 Uhr (München)', ctHours2: '9:00–01:00 Uhr (Kyjiw)'
   },
   uk: {
+    howBtn: "Як я це зробив",
+    taskL: "Задача",
+    toolsL: "Інструменти",
+    resultL: "Результат",
+    aiNote: "ШІ-інструменти допомагають мені працювати швидше: фони, варіанти й тести. Композиція, типографіка та кожне фінальне рішення — мої.",
+    proc: {"steikon": {"task": "Дати моєму метал-гурту єдиний стиль, що працює на вінілі, у метро й на стіні клубу.", "steps": [["Настрій", "Починаю з музики: тексти, темп, гурти, які ми любимо. Збираю дошку зі старих метал-обкладинок, афіш і текстур."], ["Спершу логотип", "Новий логотип задає тон: гострий, симетричний і читабельний здалеку навіть у чорно-білому."], ["Артворк", "Обкладинку й афіші збираю в Photoshop. ШІ (Gemini) допомагає швидко тестувати фони й текстури; композицію, шрифти й ретуш роблю сам."], ["Перевірка в реальності", "Кожну роботу ставлю в мокапи (вініл, метро, стіна), щоб перевірити масштаб і читабельність до друку."]], "tools": ["Photoshop", "Illustrator", "Figma", "Gemini", "Мокапи"], "result": "Одна візуальна система для альбому, мерчу й кожної афіші."}, "home": {"task": "Стара головна була перевантажена: банери, дрібний текст і немає чіткого шляху до каталогу.", "steps": [["Аналіз", "Визначив, що має робити головна: показати бренд, головні товари й вести до каталогу."], ["Структура", "Вайрфрейм у Figma: один сильний заголовок, два головні товари, коротше меню."], ["Візуал", "Реальні фото товарів з ретушшю в Photoshop, сувора сітка й фірмовий зелений."], ["До / після", "Однаковий розмір екрана до й після, щоб різницю було легко оцінити."]], "tools": ["Figma", "Photoshop"], "result": "Спокійніша сторінка з одним чітким шляхом: побачити товар — відкрити каталог."}, "pv": {"task": "Магазини отримують ті самі фото постачальника, що й конкуренти, тож товар скрізь виглядає однаково.", "steps": [["Спершу факти", "Читаю специфікацію й обираю 3–4 переваги, важливі для покупця: носок, підошва, утеплення, світловідбивні смуги."], ["Фон", "Під товар створюю відповідний фон — знайдений або згенерований ШІ, — що показує, де його використовують."], ["Верстка у Figma", "Виноски, номери й короткий заголовок на фіксованій сітці, щоб увесь асортимент виглядав як одна система."], ["Фініш у Photoshop", "Вирізка, тіні, підгонка кольору й експорт для магазину та маркетплейсів."]], "tools": ["Figma", "Photoshop", "Gemini"], "result": "Зображення товару, яке пояснює себе за кілька секунд."}, "flyers": {"task": "Сезонні B2B-пропозиції для Komplekt і магазинів Комбез: один дизайн, дві версії бренду.", "steps": [["Товар і пропозиція", "Починаю з товару: що продаємо, кому, яка ціна чи бонус."], ["Сцена", "Створюю або знаходжу фон під товар: сніг для зимового спецодягу, будмайданчик для взуття. ШІ пришвидшує цей крок."], ["Верстка у Figma", "Великий заголовок, товар, 3–4 переваги, ціна й контакти. Потім змінюю кольори й лого для другого бренду."], ["Готово до друку", "Ретуш і колір у Photoshop, експорт для друку й месенджерів, мокап для презентації."]], "tools": ["Figma", "Photoshop", "Gemini", "Мокапи"], "result": "4 кампанії × 2 бренди, зібрані як одна система."}, "concepts": {"task": "Практика й дослідження: як могли б виглядати бренди спецодягу з чистішою, сучаснішою головною?", "steps": [["Дослідження", "Вивчаю поточний сайт бренду та конкурентів у Європі й Україні."], ["Концепт", "Одна ідея на бренд: головне повідомлення й порядок блоків."], ["Дизайн", "Повна головна у Figma: сітка, шрифти, компоненти. Зображення готую в Photoshop, частину фонів генерую ШІ."], ["Презентація", "Експорт на всю довжину екрана й розміщення в мокапах пристроїв."]], "tools": ["Figma", "Photoshop", "Gemini", "Мокапи"], "result": "10 головних сторінок, що показують, як я думаю про структуру, а не лише про стиль."}},
     steikonToc: 'Steikon', komplektToc: 'Komplekt', conceptsToc: 'Концепти сайтів',
     stCount: '5 робіт', stDesc: 'Обкладинка альбому, редизайн логотипа та афіші для мого метал-гурту.', stEyebrow: 'Візуал гурту',
     stIntro: 'STEIKON — мій метал-гурт. Я створюю всі його візуали: обкладинку альбому, логотип і афіші концертів.',
@@ -770,6 +880,7 @@ class Component extends DCLogic {
     const model = (p) => (lang === 'uk' && p.brand === 'Komplekt') ? 'Портовик' : p.model;
     return {
       t,
+      proc: Object.fromEntries(Object.entries(t0.proc).map(([k, p]) => [k, { task: p.task, result: p.result, tools: p.tools.map((v) => ({ v })), steps: p.steps.map(([h, q], i) => ({ n: n2(i), h, p: q })) }])),
       flyers: t0.flyers.map(([h, p], i) => ({ n: n2(i), h, p, alt: h + ': ' + t0.flyAlt, src: ['img/d42094dde15e7973169971fae532e167.webp', 'img/866076c5f299434fcc7a89a4e3d67e23.webp', 'img/6843fa8cc8b92a4e3538814487f9bab3.webp', 'img/236016275fe073e17f73790fa76e5495.webp'][i] })),
       rootCls: lang === 'uk' ? 'ua' : lang,
       enCls: lang === 'en' ? 'on' : '', uaCls: lang === 'uk' ? 'on' : '',
