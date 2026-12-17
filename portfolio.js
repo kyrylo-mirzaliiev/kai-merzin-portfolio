@@ -900,7 +900,9 @@
   bindImage(proof, () => index[showing]);
 
   // Smooth wheel scrolling for mice. Touch screens and trackpads keep their native momentum.
-  if (!reduce.matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  // Not on macOS (its own scrolling is already smooth) and switched off for good as soon as a trackpad shows up.
+  if (!reduce.matches && !/Mac|iPhone|iPad/.test(navigator.platform) && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let trackpad = false;
     const root = document.scrollingElement;
     let goal = scrollY, now = scrollY, frame = 0, before = 0;
     const limit = () => root.scrollHeight - innerHeight;
@@ -920,9 +922,9 @@
       window.scrollTo({top: now, behavior: 'instant'});
     };
     addEventListener('wheel', e => {
-      if (e.defaultPrevented || e.ctrlKey || e.deltaX || !e.deltaY || inner(e.target)) return;
-      const wheel = e.deltaMode === 1 || (e.deltaMode === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 50);
-      if (!wheel) return;
+      if (trackpad || e.defaultPrevented || e.ctrlKey || !e.deltaY || inner(e.target)) return;
+      const notch = e.deltaMode === 1 || (e.deltaMode === 0 && !e.deltaX && e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0);
+      if (!notch) { trackpad = true; return; }
       e.preventDefault();
       if (!frame) { goal = now = scrollY; before = 0; }
       goal = Math.max(0, Math.min(limit(), goal + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
