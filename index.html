@@ -1,938 +1,453 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kai Merzin — Graphic Designer, Munich</title>
-<meta name="description" content="Portfolio of Kai Merzin (Kyrylo Mirzaliiev), graphic designer in Munich: print, product visuals, web design and STEIKON band artwork.">
-<meta property="og:title" content="Kai Merzin — Graphic Designer">
-<meta property="og:description" content="Print, product visuals, web design and band artwork. Munich, open to work in Germany & Ukraine.">
-<meta property="og:image" content="img/2589c8d465cd08e8623dcec0eb0beead.webp">
-<meta name="theme-color" content="#DFF15A">
-<script src="./support.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kai Merzin — Graphic designer, Munich</title>
+  <meta name="claude:search" content="Portfolio website of a graphic designer in Munich, in English, German and Ukrainian. Visitors browse case studies for workwear catalogues, product graphics, flyers, homepage concepts and band artwork, and compare before and after images with sliders. Light Apple-style layout with a dark section for the band STEIKON.">
+  <meta name="description" content="Kai Merzin, graphic designer in Munich. Workwear catalogues, product graphics, homepage concepts and record sleeves for STEIKON.">
+  <meta property="og:title" content="Kai Merzin — Graphic designer, Munich">
+  <meta property="og:description" content="Kai Merzin, graphic designer in Munich. Workwear catalogues, product graphics, homepage concepts and record sleeves for STEIKON.">
+  <meta property="og:image" content="img/kai-merzin.webp">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" href="img/mascot-cover.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="portfolio.js"></script>
 </head>
-<body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<style>
-body{margin:0;background:#DFF15A}
-a{color:#2A0F24;text-decoration:none}a:hover{color:#000000}
-.page{container-type:inline-size;container-name:page}
-.wide{font-family:"Archivo",Impact,sans-serif;font-style:italic;font-stretch:125%;font-variation-settings:"wdth" 125}
-.cond{font-family:"Archivo",Impact,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62}
-.ua .wide{font-family:"Roboto Flex",Impact,sans-serif;font-style:normal;font-stretch:151%;font-variation-settings:"wdth" 151,"slnt" -10,"opsz" 144}
-.ua .cond{font-family:"Roboto Flex",Impact,sans-serif;font-stretch:40%;font-variation-settings:"wdth" 40,"opsz" 72}
-.hero-h{font-size:clamp(34px,11.2cqi,162px)}
-.ua .hero-h{font-size:clamp(30px,9.4cqi,136px)}
-.reel{cursor:none}
-:focus-visible{outline:3px solid #2A0F24;outline-offset:3px}
-.circ{width:48px;height:48px;border:1.5px solid #2A0F24;border-radius:50%;background:transparent;color:#2A0F24;font:inherit;font-size:18px;cursor:pointer}
-.pillk{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1.5px solid #2A0F24;border-radius:999px;background:transparent;color:#2A0F24;font:inherit;font-size:14px;font-weight:700;letter-spacing:0.02em;text-transform:uppercase;cursor:pointer}
-.circ:hover,.pillk:hover{background:#2A0F24;color:#DFF15A}
-.nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.lang{display:inline-flex;padding:3px;border:1.5px solid #2A0F24;border-radius:999px;gap:2px}
-.lang button{min-width:44px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#2A0F24;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .3s,color .3s}
-.lang button.on{background:#2A0F24;color:#DFF15A}
-.lang button:not(.on):hover{background:#2A0F2414}
-.card{width:clamp(150px,calc(17cqi + 60px),300px);aspect-ratio:4/5;height:auto}
-.reelbox{height:clamp(270px,calc(21cqi + 160px),460px)}
-.card .cond{font-size:clamp(14px,1.5cqi,21px) !important}
-.exp{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1.5px solid #2A0F24}
-.ba:focus-within .knob{outline:3px solid #F4F2EC;outline-offset:3px}
-.half{perspective:900px;transition:filter .5s}.half:hover{filter:brightness(1.04)}
-.halft{display:inline-block;transform-origin:left bottom;transition:transform .8s cubic-bezier(.16,1,.3,1),text-shadow .8s cubic-bezier(.16,1,.3,1)}
-.half:hover .halft,.half:focus-visible .halft{transform:translate3d(0,-4px,70px) rotateX(8deg) scale(1.05);text-shadow:0 22px 34px #00000040}
-.harr{transition:transform .6s cubic-bezier(.16,1,.3,1)}.half:hover .harr{transform:translateY(8px)}
-.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:14px;margin-top:44px}
-.ctc:not(.ctc-phone) .halft{font-size:clamp(20px,12cqi,30px) !important}
-.row-cap{flex-wrap:wrap;row-gap:4px !important}
-.ctc{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;box-sizing:border-box;padding:22px;border:1.5px solid #2A0F24;border-radius:18px;transition:background .35s,color .35s}
-.ctc .arr{transition:transform .4s cubic-bezier(.16,1,.3,1)}.ctc:hover .arr{transform:translate(3px,-3px)}
-.ctc .ico{flex:none;transition:transform .4s cubic-bezier(.16,1,.3,1)}.ctc:hover .ico{transform:rotate(-8deg) scale(1.08)}
-.ctc-phone{background:#2A0F24;color:#F4F2EC}
-.ctc-phone a{color:#DFF15A}
-.metal{position:relative;background-color:#070707;background-image:radial-gradient(55% 35% at 80% 42%,#B3121A2E 0%,#B3121A00 100%),radial-gradient(60% 50% at 0% 100%,#7A0A0F40 0%,#7A0A0F00 70%),linear-gradient(180deg,#0B0A0A 0,#050505 100%);overflow:hidden}
-.melt{position:absolute;left:-12%;right:-12%;height:440px;pointer-events:none;z-index:0;filter:blur(46px);transform:translateZ(0)}
-.melt.top{top:-150px;background:linear-gradient(var(--c),var(--c)) top/100% 150px no-repeat,radial-gradient(30% 48% at 10% 36%,var(--c) 58%,#0000 74%),radial-gradient(26% 58% at 36% 34%,var(--c) 54%,#0000 74%),radial-gradient(30% 44% at 62% 38%,var(--c) 56%,#0000 74%),radial-gradient(28% 62% at 88% 34%,var(--c) 52%,#0000 74%),radial-gradient(70% 30% at 50% 36%,var(--c) 60%,#0000 76%)}
-.melt.bot{bottom:-150px;background:linear-gradient(var(--c),var(--c)) bottom/100% 150px no-repeat,radial-gradient(30% 48% at 14% 64%,var(--c) 58%,#0000 74%),radial-gradient(26% 58% at 42% 66%,var(--c) 54%,#0000 74%),radial-gradient(30% 44% at 68% 62%,var(--c) 56%,#0000 74%),radial-gradient(28% 62% at 90% 66%,var(--c) 52%,#0000 74%),radial-gradient(70% 30% at 50% 64%,var(--c) 60%,#0000 76%)}
-.has-melt{position:relative;overflow:hidden}.has-melt>*:not(.melt){position:relative;z-index:1}
-.metal::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.metal::after{content:none}
-.metal :focus-visible{outline-color:#F2F0EE}
-.chrome{color:#E1252E;text-shadow:0 0 40px #E1252E40}
-.lime-top{background:#2A0F24}
-.lime-bottom{background:#2A0F24}
-.how{--acc:#DFF15A;margin-top:22px;color:inherit}
-.how>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;border:1.5px solid currentColor;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;user-select:none;transition:background .3s,color .3s,border-color .3s}
-.how>summary::-webkit-details-marker{display:none}
-.how>summary:hover,.how[open]>summary{background:var(--acc);border-color:var(--acc);color:#1A0A16}
-.how-plus{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1A0A16;font-size:18px;font-weight:600;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.how>summary:hover .how-plus,.how[open] .how-plus{background:#1A0A16;color:var(--acc)}
-.how[open] .how-plus{transform:rotate(45deg)}
-.how-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.2fr) minmax(0,.9fr);gap:28px;margin-top:18px;padding:28px;border-radius:20px;border:1px solid #FFFFFF26;background:#FFFFFF0A;animation:howIn .6s cubic-bezier(.16,1,.3,1) both}
-@keyframes howIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.how-side{display:flex;flex-direction:column;gap:22px;min-width:0}
-.how-lbl{display:block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.how-task,.how-res p{margin:0;font-size:15px;line-height:1.5}
-.how-tools{font-size:14px;font-weight:600;line-height:1.55}
-.how-tools span:not(:last-child)::after{content:" · ";opacity:.5}
-.kf:not(:last-child)::after{content:" · ";opacity:.5}
-.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;min-width:0}
-.how-steps li{padding-top:14px;border-top:1px solid #FFFFFF26;min-width:0}
-.how-n{display:block;font-size:12px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
-.how-steps b{display:block;margin:6px 0 6px;font-size:16px}
-.how-steps p{margin:0;font-size:14px;line-height:1.5;opacity:.82}
-.how-res{min-width:0}
-.how-res p.how-ai{margin-top:16px;font-size:12.5px;opacity:.65}
-.how-light .how-body{border-color:#2A0F2426;background:#2A0F240A}
-.how-red{--acc:#E1252E}
-.how-pv{--acc:#DDEB46}
-@media (prefers-reduced-motion:reduce){.how-body{animation:none}.how-plus,.how>summary{transition:none}}
-.sec-p{grid-column:2}
-.halves .half{container-type:inline-size}
-.halves .halft{font-size:clamp(24px,10.5cqi,60px) !important;overflow-wrap:anywhere;hyphens:manual}
-.toc-metal{box-shadow:inset 0 2px 0 #C8161F,0 0 0 1px #FFFFFF12}.toc-metal .halft{color:#E1252E}
-.mail{display:block;font-weight:900;font-size:clamp(20px,5.8cqi,64px);line-height:.95;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;width:1114px;max-width:100%;height:87px}
-/* Product visual design */
-.pv{background:#17111A;color:#EDE8EE}
-.pv a{color:inherit}
-.pv :focus-visible{outline:2px solid #DDEB46;outline-offset:3px}
-.pv-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid #EDE8EE2E;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.pv-head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:44px}
-.pv-h{margin:0;font-weight:900;font-size:clamp(40px,6.6cqi,112px);min-width:0;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;color:#DDEB46;text-wrap:balance}
-.pv-body{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:48px;margin-top:48px}
-.tabs{display:flex;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
-.tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #EDE8EE40;background:#FFFFFF0A;color:#EDE8EE;font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
-.tab:hover{border-color:#EDE8EE99}
-.tab.on{background:#DDEB46;border-color:#DDEB46;color:#17111A}
-.pvf{position:relative;aspect-ratio:16/10;max-width:100%;border-radius:14px;overflow:hidden;background:#0F0B11;cursor:ew-resize;touch-action:pan-y;user-select:none;border:1px solid #EDE8EE24}
-.pvl{position:absolute;inset:0;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
-.pvl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.pv-line{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#DDEB46;pointer-events:none}
-.pv-knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:#17111A;border:1px solid #DDEB46;color:#EDE8EE;font-size:15px;letter-spacing:4px;box-shadow:0 8px 24px -10px #000000A0}
-.pvf:focus-within .pv-knob{outline:2px solid #DDEB46;outline-offset:3px}
-.pv-ben{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:22px 0;border-top:1px solid #EDE8EE2E}
-.pv-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid #DDEB46;background:#DDEB460F;color:#DDEB46 !important;font-size:17px;font-weight:500;transition:background .4s,color .4s}
-.pv-cta:hover{background:#DDEB46;color:#17111A !important}
-.pv-cta span{transition:transform .4s cubic-bezier(.16,1,.3,1)}.pv-cta:hover span{transform:translate(3px,-3px)}
-@keyframes kIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes kRise{from{transform:translateY(112%) rotate(4deg)}to{transform:none}}
-.mask{display:block;overflow:hidden;padding:0 .12em .06em;margin:0 -.12em -.06em}
-.ua .mask{padding-top:.16em;margin-top:-.16em}
-.ln{display:block;transform-origin:left bottom;animation:kRise 1.1s cubic-bezier(.16,1,.3,1) .15s both}.ln2{animation-delay:.3s}
-.intro{animation:kIn .8s cubic-bezier(.16,1,.3,1) both}.i0{animation-delay:.05s}.i2{animation-delay:.7s}.i3{animation:kIn 1.2s cubic-bezier(.16,1,.3,1) .45s both}.i4{animation-delay:1.2s}
-@media (prefers-reduced-motion:reduce){.ctc .ico,.ctc,.ctc .arr,.half,.halft,.harr,.pvl,.tab,.pv-cta,.pv-cta span,.lang button{transition:none}.half:hover .halft{transform:none}.ln,.intro,.i3{animation:none}}
-@container page (max-width:1024px){
-.how-body{grid-template-columns:1fr 1fr}.how-steps{grid-column:1/-1;order:2}.how-res{order:3;grid-column:1/-1}
-.hdr{flex-wrap:wrap}.hdr-r{flex-wrap:wrap;gap:12px 24px !important}
-.sec-p{grid-column:auto}
-.ct{grid-template-columns:repeat(3,minmax(0,1fr))}.ctc-phone{grid-column:1/-1}.mail{width:auto;height:auto}
-.stack-md{grid-template-columns:1fr !important}
-.pv-head,.pv-body{grid-template-columns:1fr;gap:28px}
-.sec{padding-top:80px !important;padding-bottom:72px !important}
-.lime-top,.lime-top-pad{padding-top:220px !important}.lime-bottom{padding-bottom:220px !important}.metal{padding-bottom:160px !important}.pv{padding-top:140px !important;padding-bottom:140px !important}
-}
-@container page (max-width:700px){
-.how-body{grid-template-columns:1fr;padding:20px;gap:22px}.how-steps{grid-template-columns:1fr}
-.tabs{flex-wrap:wrap;overflow:visible}
-.hdr-r{flex-wrap:wrap;gap:12px 20px !important}
-.ct{grid-template-columns:1fr}.ctc{min-height:0;gap:14px;min-width:0}
-.two{grid-template-columns:1fr !important}.hide-sm{display:none !important}
-.hdr{flex-direction:column;align-items:stretch !important;gap:14px !important}
-.hdr-r{justify-content:space-between}
-.nav{gap:20px !important;font-size:17px !important}
-.reelbox{margin-top:10px !important}
-.sec{padding-top:64px !important;padding-bottom:56px !important}
-.lime-top,.lime-top-pad{padding-top:200px !important}.lime-bottom{padding-bottom:200px !important}.metal{padding-bottom:160px !important}.pv{padding-top:140px !important;padding-bottom:140px !important}
-.halves{margin-bottom:80px !important}
-.halves .half{min-height:300px !important;padding:22px !important}
-.gap-top{margin-top:84px !important}
-.exp{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-.exp>:first-child{grid-column:1/-1}
-.row-cap{flex-direction:column !important;gap:4px !important}
-.row-cap>span:last-child{white-space:normal !important}
-.knob{width:48px !important;height:48px !important;margin:-24px 0 0 -24px !important;font-size:18px !important}
-.mail{width:auto;height:auto}
-.foot{flex-direction:column}
-.pv-top>span:first-child{display:none}
-.pvf{aspect-ratio:4/5}
-.pv-ctarow{flex-direction:column;align-items:flex-start !important}
-}
-</style>
-</helmet>
-<div class="page {{rootCls}}" style="background: #DFF15A; color: #2A0F24; font-family: Inter, system-ui, sans-serif; overflow: hidden;">
+<body id="top">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M11 8h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm4-3v-1a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 3 4v10a1.5 1.5 0 0 0 1.5 1.5H6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20Z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM7.5 10.5h6M10.5 7.5v6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM7.5 10.5h6"/></symbol>
+    <symbol id="km" viewBox="0 0 64 32"><path fill="currentColor" transform="translate(5.5 1) skewX(-10)" d="M0 0h7.6v12.7L18.6 0h9.6L15.4 14.1 27.2 30H17.1L10 19.6l-2.4 2.7V30H0ZM24.5 0h9.6L41 17.6 47.8 0h9.6v30h-7.3V12.1L43.2 30h-4.6l-6.8-17.9V30h-7.3Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2 8.6 3.5L21 10.7q2 1.3 0 2.6L8.6 20.5Q6 22 6 19.2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  </svg>
+  <a class="skip" href="#showcase" data-i="skip">Skip to selected work</a>
+  <header id="masthead">
+    <div class="bar wrap-wide">
+      <a class="brand" href="#top" aria-label="Kai Merzin"><svg class="monogram" viewBox="0 0 64 32" aria-hidden="true"><use href="#km"></use></svg></a>
+      <nav class="navigation" data-label="navLabel" aria-label="Main navigation">
+        <div class="popover-root work">
+          <button class="nav-link" aria-expanded="false" aria-controls="work-menu"><span data-i="navWork">Work</span><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></button>
+          <div class="popover work-list" id="work-menu" inert>
+            <a href="#steikon">STEIKON<svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#komplekt">Komplekt<svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#products"><span data-i="pvEyebrow">Product graphics</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#flyers"><span data-i="flyersLabel">Flyers</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#concepts"><span data-i="concepts">Website concepts</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+          </div>
+        </div>
+        <a class="nav-link" href="#about" data-i="navAbout">About</a>
+        <a class="nav-link" href="#contact" data-i="navContact">Contact</a>
+      </nav>
+      <div class="header-end">
+        <div class="popover-root language">
+          <button class="nav-link" aria-expanded="false" aria-controls="languages" data-label="langLabel" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><span id="current-lang">EN</span><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></button>
+          <div class="popover" id="languages" inert>
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">English<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></button>
+            <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></button>
+            <button type="button" data-lang="uk" lang="uk" aria-pressed="false">Українська<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></button>
+          </div>
+        </div>
+        <div class="popover-root mobile-nav">
+          <button class="nav-link" aria-expanded="false" aria-controls="mobile-menu" data-label="navMenu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+          <nav id="mobile-menu" class="popover work-list" data-label="navLabel" aria-label="Main navigation" inert>
+            <a href="#about" data-i="navAbout">About</a>
+            <a href="#contact" data-i="navContact">Contact</a>
+            <p data-i="navWork">Work</p>
+            <a href="#steikon">STEIKON<svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#komplekt">Komplekt<svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#products"><span data-i="pvEyebrow">Product graphics</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#flyers"><span data-i="flyersLabel">Flyers</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+            <a href="#concepts"><span data-i="concepts">Website concepts</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<section id="top" style="display: flex; flex-direction: column; padding-bottom: 36px;">
-<header class="intro i0 hdr" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px clamp(16px, 3.6cqi, 52px) 0;">
-<div style="display: flex; align-items: center; gap: 28px;">
-<a href="#top" class="cond" style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; line-height: 1;">Kai Merzin</a>
-<span class="hide-sm" style="font-size: 12px; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.02em;">{{t.role}}<br>{{t.city}}</span>
-</div>
-<div class="hdr-r" style="display: flex; align-items: center; gap: 32px;">
-<nav class="nav cond" aria-label="{{t.navLabel}}" style="display: flex; gap: 40px; font-size: 20px; font-weight: 800; text-transform: uppercase;"><a href="#steikon" onClick="{{goWork}}">{{t.navWork}}</a><a href="#about" onClick="{{goAbout}}">{{t.navAbout}}</a><a href="#contact" onClick="{{goContact}}">{{t.navContact}}</a></nav>
-<div class="lang" role="group" aria-label="{{t.langLabel}}"><button type="button" class="{{enCls}}" aria-pressed="{{enOn}}" onClick="{{setEn}}">EN</button><button type="button" class="{{deCls}}" aria-pressed="{{deOn}}" onClick="{{setDe}}">DE</button><button type="button" class="{{uaCls}}" aria-pressed="{{uaOn}}" onClick="{{setUa}}">UA</button></div>
-</div>
-</header>
-<h1 class="wide hero-h" style="margin: 26px 0 0; font-weight: 900; line-height: 0.86; letter-spacing: -0.045em; text-transform: uppercase; text-align: center;" aria-label="{{t.h1Label}}"><span class="mask" aria-hidden="true"><span class="ln">{{t.h1a}}</span></span><span class="mask" aria-hidden="true"><span class="ln ln2">{{t.h1b}}</span></span></h1>
-<p class="intro i2" style="margin: 22px auto 0; padding: 0 16px; font-size: clamp(16px, 1.45cqi, 21px); text-align: center; text-wrap: balance;">{{t.tagline}} <b>STEIKON.</b></p>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Kai Merzin</h1>
+        <p data-i="intro">Graphic designer based in Munich</p>
+      </div>
+      <div id="showcase" tabindex="-1" role="region" data-label="gallery" aria-label="Selected work">
+        <div class="stage">
+          <a class="cover" href="img/mascot.webp" data-gallery="featured" data-title="MASCOT" data-type="web" data-name="mascot-cover" aria-current="true">
+            <img src="img/mascot-cover.webp" alt="MASCOT · A wide shot of a walking figure and close-ups of a pocket and shoe" fetchpriority="high" draggable="false">
+          </a>
+          <a class="cover" href="img/strauss.webp" data-gallery="featured" data-title="Strauss" data-type="web" data-name="strauss-cover" tabindex="-1">
+            <img src="img/strauss-cover.webp" alt="Strauss · A full-width headline above a carpentry workshop" fetchpriority="auto" draggable="false">
+          </a>
+          <a class="cover" href="img/helly-hansen.webp" data-gallery="featured" data-title="Helly Hansen" data-type="web" data-name="helly-hansen-cover" tabindex="-1">
+            <img src="img/helly-hansen-cover.webp" alt="Helly Hansen · A dockside photograph with matching workwear below" fetchpriority="auto" draggable="false">
+          </a>
+          <a class="cover" href="img/flyer-portovyk.webp" data-gallery="featured" data-title="Komplekt and Kombez" data-type="heroFly" data-name="flyer-portovyk" tabindex="-1">
+            <img src="img/flyer-portovyk.webp" data-alt="flyerAlt.0" alt="Red and black workwear on green and red versions of the Portovyk flyer" fetchpriority="low" draggable="false">
+          </a>
+          <a class="cover" href="img/komplekt-after.webp" data-gallery="featured" data-title="Komplekt" data-type="heroHome" data-name="komplekt-cover" tabindex="-1">
+            <img src="img/komplekt-cover.webp" data-alt="baAfterAlt" alt="Komplekt concept with the Drive and Portovyk workwear sets side by side" fetchpriority="low" draggable="false">
+          </a>
+          <a class="cover" href="img/portwest.webp" data-gallery="featured" data-title="Portwest" data-type="web" data-name="portwest-cover" tabindex="-1">
+            <img src="img/portwest-cover.webp" alt="Portwest · Separate entrances for workwear and safety footwear" fetchpriority="auto" draggable="false">
+          </a>
+          <a class="cover" href="img/steikon-identity.webp" data-gallery="featured" data-title="STEIKON" data-type="brand" data-name="steikon-identity" tabindex="-1">
+            <img src="img/steikon-identity.webp" data-alt="g4alt" alt="The jagged STEIKON wordmark on red and white cards above a separate band symbol" fetchpriority="auto" draggable="false">
+          </a>
+        </div>
+        <div class="showcase-dock">
+          <div class="reel-info" aria-live="polite" aria-atomic="true">
+            <a id="feature" href="img/mascot.webp"><strong>MASCOT</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+            <span id="type">Homepage concept</span>
+          </div>
+          <div class="transport">
+            <button type="button" class="circle" id="prev" data-label="back" aria-label="Previous work"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></button>
+            <div class="dots"></div>
+            <button type="button" class="circle" id="next" data-label="next" aria-label="Next work"><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></button>
+            <button type="button" class="circle auto" id="play" data-label="play" aria-label="Play slideshow"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="reel i3 reelbox" ref="{{setWrap}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" onTouchStart="{{onTouchStart}}" onTouchMove="{{onTouchMove}}" onTouchEnd="{{onTouchEnd}}" style="position: relative; margin-top: 22px; overflow: hidden; perspective: 1200px; perspective-origin: 50% 40%;">
-<div aria-hidden="true" style="position: absolute; left: 14%; right: 14%; bottom: 26px; height: 60px; border-radius: 50%; background: #6F7A1C; opacity: 0.35; filter: blur(22px);"></div>
-<div ref="{{setTrack}}" style="position: absolute; left: 0; top: 0; display: flex; gap: 18px; align-items: center; height: 100%; width: max-content; transform-style: preserve-3d;">
-<sc-for list="{{reel}}" as="it" hint-placeholder-count="8">
-<div class="card" style="flex: none; position: relative; box-sizing: border-box; border-radius: 22px; overflow: hidden; background: #1E1B1F; box-shadow: 0 24px 40px -18px #2A0F2490; will-change: transform, opacity; backface-visibility: hidden;">
-<img src="{{it.src}}" alt="{{it.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{it.pos}}; display: block; pointer-events: none; user-select: none;">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #00000000 55%, #000000B3 100%);"></div>
-<div class="shade" aria-hidden="true" style="position: absolute; inset: 0; background: #1A0A16; opacity: 0; pointer-events: none; z-index: 2; will-change: opacity;"></div>
-<div style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; color: #FFFFFF;">
-<span class="cond" style="font-size: 21px; font-weight: 800; line-height: 1; text-transform: uppercase; white-space: pre-line;">{{it.label}}</span>
-<span aria-hidden="true" style="font-size: 22px; color: #DFF15A;">→</span>
-</div>
-</div>
-</sc-for>
-</div>
-<div ref="{{setCursor}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%; background: #2A0F24; color: #DFF15A; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 4;"><span ref="{{setLabel}}">{{t.faster}}</span></div>
-</div>
+    <section class="page-section about" id="about" aria-labelledby="about-title">
+      <div class="wrap profile">
+        <div class="portrait">
+          <img src="img/kai-merzin.webp" alt="Kyrylo Mirzaliiev (Kai Merzin)" width="900" height="1125" loading="lazy">
+          <p class="availability"><span data-i="availability">Open to work</span></p>
+          <dl class="facts">
+            <div><dt data-i="dBased">Location</dt><dd data-i="vBased">Munich, Germany</dd></div>
+            <div><dt data-i="dDesign">Design experience</dt><dd data-i="vDesign">Since 2021</dd></div>
+            <div><dt data-i="dOpen">Work locations</dt><dd data-i="vOpen">Germany and Ukraine</dd></div>
+          </dl>
+        </div>
+        <div class="bio">
+          <h2 id="about-title" data-i="navAbout">About</h2>
+          <p class="lead" data-i="bio">I spent three years designing catalogues, flyers, labels and web pages for a Ukrainian workwear manufacturer. Today I work on independent projects and design record sleeves and gig posters for my metal band, STEIKON.</p>
+          <p class="muted" data-i="alias">My name is Kyrylo Mirzaliiev. I publish my work as Kai Merzin.</p>
+          <div class="resume">
+            <h3 data-i="expH">Experience and education</h3>
+            <ol>
+              <li><span data-i="exp.0.0">Since 2024</span><span data-i="exp.0.1">Independent projects and STEIKON</span><span data-i="exp.0.2">Munich</span></li>
+              <li><span data-i="exp.1.0">2021–2024</span><span data-i="exp.1.1">Marketing and web design · Komplekt Forward</span><span data-i="exp.1.2">Full-time</span></li>
+              <li><span data-i="exp.2.0">2021–2025</span><span data-i="exp.2.1">College of Informatics · Short-cycle bachelor’s degree</span><span data-i="exp.2.2">Diploma</span></li>
+            </ol>
+            <details class="skills">
+              <summary><span data-i="whatIDo">Services and tools</span><span class="sign"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></summary>
+              <dl>
+                <div><dt data-i="services.0.0">Print and packaging</dt><dd data-i="services.0.1">Print-ready catalogues, flyers, labels and boxes</dd></div>
+                <div><dt data-i="services.1.0">Web design</dt><dd data-i="services.1.1">Homepage designs and redesigns in Figma</dd></div>
+                <div><dt data-i="services.2.0">Product graphics</dt><dd data-i="services.2.1">Annotated product photos for online shops and marketplaces</dd></div>
+                <div><dt data-i="services.3.0">Band artwork</dt><dd data-i="services.3.1">Record sleeves, logos and gig posters for STEIKON</dd></div>
+                <div><dt data-i="tools">Software</dt><dd data-i="appNames">Figma, Photoshop, InDesign, Illustrator</dd></div>
+                <div><dt data-i="aiLabel">Use of AI</dt><dd data-i="aiNote">I use ChatGPT and Claude to create backgrounds and try out variations. I choose the typefaces, design the layouts and make the final edits myself.</dd></div>
+              </dl>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="intro i4" style="display: flex; justify-content: center; align-items: center; gap: clamp(24px, 9cqi, 130px); margin-top: 10px;">
-<button type="button" class="circ" onClick="{{nudgeBack}}" aria-label="{{t.backLabel}}">←</button>
-<button type="button" class="pillk cond" onClick="{{togglePause}}"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="0" y="0" width="3" height="12" fill="currentColor"></rect><rect x="7" y="0" width="3" height="12" fill="currentColor"></rect></svg>{{pauseLabel}}</button>
-<button type="button" class="circ" onClick="{{nudgeFwd}}" aria-label="{{t.fwdLabel}}">→</button>
-</div>
-</section>
+    <section id="steikon" class="page-section night" aria-labelledby="st-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="category" data-i="stEyebrow">Band artwork</p><h2 id="st-title">STEIKON</h2></div>
+          <p class="summary" data-i="stIntro">For our record Born of Light, I put a single pale figure on a black sleeve. I also redrew the STEIKON logo and designed the posters for our shows.</p>
+        </div>
+        <details class="process">
+          <summary><span data-i="proc.steikon.button">From the music to the artwork</span><span class="sign"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></summary>
+          <div class="process-content">
+            <div><h4 data-i="taskL">Brief</h4><p data-i="proc.steikon.task">Give our record sleeves, posters and merchandise a shared identity</p><h4 data-i="toolsL">Tools</h4><p><span data-i="proc.steikon.tools.0">Photoshop</span>, <span data-i="proc.steikon.tools.1">custom textures</span>, <span data-i="proc.steikon.tools.2">mockups</span></p></div>
+            <ol>
+              <li><h4 data-i="proc.steikon.steps.0.0">References</h4><p data-i="proc.steikon.steps.0.1">I started with our lyrics and tempo, then collected old metal sleeves and posters</p></li>
+              <li><h4 data-i="proc.steikon.steps.1.0">Lettering</h4><p data-i="proc.steikon.steps.1.1">I drew the name in sharp, symmetrical strokes and tested it in black and white</p></li>
+              <li><h4 data-i="proc.steikon.steps.2.0">Textures</h4><p data-i="proc.steikon.steps.2.1">I layered paper, concrete and scratch textures. I made some myself and bought others from designers.</p></li>
+              <li><h4 data-i="proc.steikon.steps.3.0">Scale</h4><p data-i="proc.steikon.steps.3.1">I checked the lettering on a record sleeve and on posters in station and street mockups</p></li>
+            </ol>
+            <div><h4 data-i="resultL">Result</h4><p data-i="proc.steikon.result">The band now has a wordmark and a separate symbol for use on covers, posters and merchandise</p><p class="fine" data-i="proc.steikon.ai">I made the artwork in Photoshop without AI</p></div>
+          </div>
+        </details>
+        <div class="band-grid">
+          <figure class="band-art">
+            <a class="art-link" data-gallery="band" data-name="steikon-vinyl" href="img/steikon-vinyl.webp">
+              <span class="art-frame"><img src="img/steikon-vinyl.webp" data-alt="g1alt" alt="Black Born of Light sleeve beside a vinyl record with the same pale figure on its label" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong>Born of Light</strong><span data-i="g1">Vinyl sleeve and label</span></span>
+            </a>
+          </figure>
+          <figure class="band-art">
+            <a class="art-link" data-gallery="band" data-name="steikon-identity" href="img/steikon-identity.webp">
+              <span class="art-frame"><img src="img/steikon-identity.webp" data-alt="g4alt" alt="The jagged STEIKON wordmark on red and white cards above a separate band symbol" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong><span data-i="g4h">Logo redesign</span></strong><span data-i="g4">Wordmark and symbol</span></span>
+            </a>
+          </figure>
+          <figure class="band-art">
+            <a class="art-link" data-gallery="band" data-name="steikon-blast" href="img/steikon-blast.webp">
+              <span class="art-frame"><img src="img/steikon-blast.webp" data-alt="g2alt" alt="A purple and black Blast of Eternity poster on a tiled station wall" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong>Blast of Eternity</strong><span data-i="g2">Gig poster · Station wall</span></span>
+            </a>
+          </figure>
+          <figure class="band-art">
+            <a class="art-link" data-gallery="band" data-name="steikon-metro" href="img/steikon-metro.webp">
+              <span class="art-frame"><img src="img/steikon-metro.webp" data-alt="g3alt" alt="Red STEIKON lettering over a black and white portrait on a train poster" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong>STEIKON 06/06</strong><span data-i="g3">Gig poster · Train carriage</span></span>
+            </a>
+          </figure>
+          <figure class="band-art">
+            <a class="art-link" data-gallery="band" data-name="steikon-final" href="img/steikon-final.webp">
+              <span class="art-frame"><img src="img/steikon-final.webp" data-alt="g5alt" alt="Blue concert poster with silhouettes of a band beneath tall white lettering" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong><span data-i="g5h">Band Contest final</span></strong><span data-i="g5">Gig poster · Feierwerk, Munich</span></span>
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-<section id="about" class="two stack-md sec" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 110px clamp(16px, 3.6cqi, 52px) 100px; border-top: 1.5px solid #2A0F24;">
-<div style="display: flex; flex-direction: column; gap: 22px; min-width: 0;">
-<div class="cond" style="font-size: 22px; font-weight: 800; text-transform: uppercase;">{{t.navAbout}}</div>
-<div style="position: relative;">
-<div style="width: 100%; max-width: 380px; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #2A0F24;"><img src="img/2589c8d465cd08e8623dcec0eb0beead.webp" alt="Kyrylo Mirzaliiev (Kai Merzin)" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;"></div>
-<span class="cond" style="position: absolute; left: 18px; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: #DFF15A; color: #2A0F24; font-size: 16px; font-weight: 800; text-transform: uppercase;">{{t.open}}</span>
-</div>
-<dl style="margin: 0; max-width: 380px; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; font-size: 15px; line-height: 1.4;">
-<dt style="font-weight: 700;">{{t.dBased}}</dt><dd style="margin: 0;">{{t.vBased}}</dd>
-<dt style="font-weight: 700;">{{t.dDesign}}</dt><dd style="margin: 0;">{{t.vDesign}}</dd>
-<dt style="font-weight: 700;">{{t.dOpen}}</dt><dd style="margin: 0;">{{t.vOpen}}</dd>
-</dl>
-</div>
-<div style="min-width: 0;">
-<p style="margin: 0; font-size: clamp(24px, 3cqi, 44px); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance;">{{t.bio}}</p>
-<p style="margin: 18px 0 0; font-size: 15px; line-height: 1.5;">{{t.alias}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px;">
-<sc-for list="{{t.tags}}" as="g" hint-placeholder-count="4"><span style="padding: 8px 14px; border: 1.5px solid #2A0F24; border-radius: 999px; font-size: 13px; font-weight: 600;">{{g.v}}</span></sc-for>
-</div>
-<div style="margin-top: 48px;">
-<div class="cond" style="font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 14px;">{{t.whatIDo}}</div>
-<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
-<sc-for list="{{t.services}}" as="s" hint-placeholder-count="4">
-<div style="padding: 22px; border-radius: 18px; background: #2A0F24; color: #F4F2EC;"><span style="font-size: 13px; font-weight: 700; color: #DFF15A;">{{s.n}}</span><h4 class="cond" style="margin: 10px 0 6px; font-size: 26px; font-weight: 800; text-transform: uppercase; line-height: 1;">{{s.h}}</h4><p style="margin: 0; font-size: 14px; line-height: 1.45; color: #E3DADF;">{{s.p}}</p></div>
-</sc-for>
-</div>
-</div>
-<div style="margin-top: 48px; border-bottom: 1.5px solid #2A0F24;">
-<div class="cond" style="font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">{{t.expH}}</div>
-<sc-for list="{{t.exp}}" as="x" hint-placeholder-count="3">
-<div class="exp"><span style="font-size: 14px; font-variant-numeric: tabular-nums;">{{x.y}}</span><span style="font-size: 18px; font-weight: 600;">{{x.r}}</span><span style="font-size: 14px;">{{x.m}}</span></div>
-</sc-for>
-</div>
-</div>
-</section>
+    <section id="komplekt" class="page-section" aria-labelledby="komplekt-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="category" data-i="kTag">Full-time · 2021–2024</p><h2 id="komplekt-title">Komplekt</h2></div>
+          <p class="summary" data-i="kP">At Komplekt Forward, a Ukrainian workwear manufacturer founded in 1991, I designed the website, catalogues and product images. I also made flyers for Komplekt and the Kombez stores.</p>
+        </div>
+        <div id="web" class="showcase-row">
+          <div class="comparison" id="home-compare">
+              <div class="compare-window">
+                <img class="after" src="img/komplekt-after.webp" data-alt="baAfterAlt" alt="Komplekt concept with the Drive and Portovyk workwear sets side by side" draggable="false" loading="lazy">
+                <div class="before"><img src="img/komplekt-before.webp" data-alt="baBeforeAlt" alt="Original Komplekt homepage with a factory photograph and overlaid text" draggable="false" loading="lazy"></div>
+                <input type="range" min="0" max="100" step="1" value="50" data-label="baRange" aria-label="Compare the original Komplekt homepage with my concept">
+                <span class="split" aria-hidden="true"><span><svg class="icon" aria-hidden="true"><use href="#i-compare"></use></svg></span></span>
+              </div>
+              <div class="compare-captions">
+                <a class="compare-source" href="img/komplekt-before.webp" data-gallery="home"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg><span data-i="before">Original</span></a>
+                <a class="compare-source" href="img/komplekt-after.webp" data-gallery="home"><span data-i="after">My concept</span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></a>
+              </div>
+            </div>
+          <div class="case-text">
+            <p class="category">odyag.komplekt.ua</p>
+            <h3 data-i="rdH">Homepage redesign</h3><p data-i="caseP">Drag the divider to compare the original homepage with my concept</p>
+            <ul class="bullets"><li data-i="bullets.0">One headline above the products</li><li data-i="bullets.1">Drive and Portovyk shown side by side</li><li data-i="bullets.2">Four main menu items, down from seven</li><li data-i="bullets.3">A direct link to the catalogue</li></ul>
+          </div>
+        </div>
+        <details class="process">
+          <summary><span data-i="proc.home.button">How I reorganised the homepage</span><span class="sign"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></summary>
+          <div class="process-content">
+            <div><h4 data-i="taskL">Brief</h4><p data-i="proc.home.task">The original banner put product names, services and a photograph in the same space. I wanted a clearer route to the catalogue.</p><h4 data-i="toolsL">Tools</h4><p><span data-i="proc.home.tools.0">Figma</span>, <span data-i="proc.home.tools.1">Photoshop</span></p></div>
+            <ol>
+              <li><h4 data-i="proc.home.steps.0.0">Navigation</h4><p data-i="proc.home.steps.0.1">I kept four choices at the top for clothing, footwear, branding and business customers</p></li>
+              <li><h4 data-i="proc.home.steps.1.0">Layout</h4><p data-i="proc.home.steps.1.1">In Figma I split the space below the headline between two workwear sets</p></li>
+              <li><h4 data-i="proc.home.steps.2.0">Photography</h4><p data-i="proc.home.steps.2.1">I retouched the photos in Photoshop and lined up the jackets and bib trousers for comparison</p></li>
+              <li><h4 data-i="proc.home.steps.3.0">Review</h4><p data-i="proc.home.steps.3.1">I compared both designs at the same screen width to check the menu and catalogue link</p></li>
+            </ol>
+            <div><h4 data-i="resultL">Result</h4><p data-i="proc.home.result">The concept puts the catalogue link on the first photograph and gives each set its own link below</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<section id="steikon" class="metal sec lime-top-pad has-melt" style="padding: 260px 0 140px; color: #F2F0EE; background-color: #dff15a">
-<div class="melt top" aria-hidden="true" style="--c: #DFF15A;"></div>
-<div class="melt bot" aria-hidden="true" style="--c: #2A0F24;"></div>
-<div class="stack-md" style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; padding: 0 clamp(16px, 3.6cqi, 52px) 40px;">
-<div style="grid-column: 1 / -1; min-width: 0;"><span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E0323C;">01 · {{t.stEyebrow}}</span>
-<h3 class="wide chrome" style="margin: 14px 0 0; font-weight: 900; font-size: clamp(52px, 9.6cqi, 150px); line-height: 0.86; letter-spacing: -0.04em; text-transform: uppercase;">Steikon</h3></div>
-<p class="sec-p" style="margin: 0; max-width: 46ch; font-size: clamp(16px, 1.35cqi, 19px); line-height: 1.5; color: #CFCBC8;">{{t.stIntro}}</p>
-</div>
-<div style="position: relative; padding: 0 clamp(16px, 3.6cqi, 52px) 40px;">
-<details class="how how-red" style="">
-<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
-<div class="how-body">
-<div class="how-side">
-<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.steikon.task}}</p></div>
-<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.steikon.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
-</div>
-<ol class="how-steps"><sc-for list="{{proc.steikon.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
-<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.steikon.result}}</p><p class="how-ai">{{proc.steikon.ai}}</p></div>
-</div>
-</details>
-</div>
-<div style="position: relative; height: 1px; margin: 0 clamp(16px, 3.6cqi, 52px) 36px; background: linear-gradient(90deg, #FFFFFF00, #C8161F80, #FFFFFF00);"></div>
-<div style="position: relative;">
-<div class="two" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 0 clamp(16px, 3.6cqi, 52px);">
-<figure style="margin: 0; min-width: 0;">
-<div style="aspect-ratio: 3 / 2; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B0B0D; box-shadow: 0 0 0 1px #FFFFFF14;"><img src="img/e04e0ce1765528c6dd9c927fb8d25c74.webp" alt="{{t.g1alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
-<figcaption class="row-cap" style="display: flex; justify-content: space-between; gap: 12px; padding-top: 14px;"><span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #E0323C; margin-right: 10px;">01</span>Born of Light</span><span style="font-size: 13px; color: #9C9794;">{{t.g1}}</span></figcaption>
-</figure>
-<figure style="margin: 0; min-width: 0;">
-<div style="aspect-ratio: 3 / 4; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B0B0D; box-shadow: 0 0 0 1px #FFFFFF14;"><img src="img/bd8883ad87102c2cb79082e9b046787d.webp" alt="{{t.g2alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
-<figcaption style="display: flex; flex-direction: column; gap: 4px; padding-top: 14px;"><span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #E0323C; margin-right: 10px;">02</span>Blast of Eternity</span><span style="font-size: 13px; color: #9C9794;">{{t.g2}}</span></figcaption>
-</figure>
-<figure style="margin: 0; min-width: 0;">
-<div style="aspect-ratio: 3 / 4; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B0B0D; box-shadow: 0 0 0 1px #FFFFFF14;"><img src="img/ff67aeab11afe895f12cc4c664729493.webp" alt="{{t.g3alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
-<figcaption style="display: flex; flex-direction: column; gap: 4px; padding-top: 14px;"><span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #E0323C; margin-right: 10px;">03</span>STEIKON 06/06</span><span style="font-size: 13px; color: #9C9794;">{{t.g3}}</span></figcaption>
-</figure>
-</div>
-<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; padding: 0 clamp(16px, 3.6cqi, 52px);">
-<figure style="margin: 0; min-width: 0;">
-<div style="aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B0B0D; box-shadow: 0 0 0 1px #FFFFFF14;"><img src="img/fb5499e26d86adeb4406cb1f7c357eb0.webp" alt="{{t.g4alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
-<figcaption class="row-cap" style="display: flex; justify-content: space-between; gap: 12px; padding-top: 14px;"><span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #E0323C; margin-right: 10px;">04</span>{{t.g4h}}</span><span style="font-size: 13px; color: #9C9794;">{{t.g4}}</span></figcaption>
-</figure>
-<figure style="margin: 0; min-width: 0;">
-<div style="aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B0B0D; box-shadow: 0 0 0 1px #FFFFFF14;"><img src="img/1fc940e1d4c3b29a11983974b8b2f6a9.webp" alt="{{t.g5alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
-<figcaption class="row-cap" style="display: flex; justify-content: space-between; gap: 12px; padding-top: 14px;"><span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #E0323C; margin-right: 10px;">05</span>{{t.g5h}}</span><span style="font-size: 13px; color: #9C9794;">{{t.g5}}</span></figcaption>
-</figure>
-</div>
-</div>
-</section>
+    <section id="products" class="page-section tint" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="category" data-i="pvConcept">Independent concepts</p><h2 id="products-title" data-i="pvEyebrow">Product graphics</h2></div>
+          <p class="summary" data-i="pvIntro">I labelled three supplier photos to show the details I found in the spec sheets. Choose a product and drag the divider to compare the two versions.</p>
+        </div>
+        <div class="showcase-row">
+          <div>
+            <div class="product-picker" role="group" data-label="pvTabsLabel" aria-label="Choose a product">
+              <button aria-pressed="true">Portwest</button><button aria-pressed="false">Komplekt</button><button aria-pressed="false">MASCOT</button>
+            </div>
+            <div class="comparison" id="product-compare">
+              <div class="compare-window">
+                <img class="after" src="img/fd04-after.webp" data-alt="pvInfo" alt="Annotated photo" draggable="false" loading="lazy">
+                <div class="before"><img src="img/fd04-before.webp" data-alt="pvSupplier" alt="Supplier photo" draggable="false" loading="lazy"></div>
+                <input type="range" min="0" max="100" step="1" value="50" data-label="pvRange" aria-label="Compare the supplier photo with my layout">
+                <span class="split" aria-hidden="true"><span><svg class="icon" aria-hidden="true"><use href="#i-compare"></use></svg></span></span>
+              </div>
+              <div class="compare-captions">
+                <a class="compare-source" href="img/fd04-before.webp" data-gallery="product"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg><span data-i="pvBeforeSub">Supplier photo</span></a>
+                <a class="compare-source" href="img/fd04-after.webp" data-gallery="product"><span data-i="pvAfterSub">My layout</span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="case-text features">
+            <div class="product-title" aria-live="polite" aria-atomic="true">
+              <p id="product-kind" class="category">Safety boot</p>
+              <h3 id="product-name">Portwest FD04</h3>
+            </div>
+            <ol>
+              <li><h4 data-i="productNotes.0.0.0">Colour</h4><p data-i="productNotes.0.0.1">I used Portwest orange for the numbers so they stand out against the charcoal background</p></li>
+              <li><h4 data-i="productNotes.0.1.0">Three details</h4><p data-i="productNotes.0.1.1">Numbered lines point to the nubuck upper, the scuff cap and the tread</p></li>
+              <li><h4 data-i="productNotes.0.2.0">Model name</h4><p data-i="productNotes.0.2.1">I set FD04 above the boot and reserved the bottom line for the colour and the padded collar</p></li>
+            </ol>
+          </div>
+        </div>
+        <details class="process">
+          <summary><span data-i="proc.pv.button">From the spec sheet to the photo</span><span class="sign"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></summary>
+          <div class="process-content">
+            <div><h4 data-i="taskL">Brief</h4><p data-i="proc.pv.task">Show which parts of each product the specifications refer to</p><h4 data-i="toolsL">Tools</h4><p><span data-i="proc.pv.tools.0">Figma</span>, <span data-i="proc.pv.tools.1">Photoshop</span>, <span data-i="proc.pv.tools.2">ChatGPT</span>, <span data-i="proc.pv.tools.3">Claude</span></p></div>
+            <ol>
+              <li><h4 data-i="proc.pv.steps.0.0">Selection</h4><p data-i="proc.pv.steps.0.1">I picked three or four details from each spec sheet that a buyer could check against the photo</p></li>
+              <li><h4 data-i="proc.pv.steps.1.0">Background</h4><p data-i="proc.pv.steps.1.1">I tested background colours against each product and used AI to try out variations</p></li>
+              <li><h4 data-i="proc.pv.steps.2.0">Labels</h4><p data-i="proc.pv.steps.2.1">In Figma I placed short labels around the product and drew lines to the parts they describe</p></li>
+              <li><h4 data-i="proc.pv.steps.3.0">Retouching</h4><p data-i="proc.pv.steps.3.1">I refined the edges, shadows and colours in Photoshop before exporting the images for online shops</p></li>
+            </ol>
+            <div><h4 data-i="resultL">Result</h4><p data-i="proc.pv.result">Three layouts pair a product photo with its model name, annotated details and a short line of specifications</p></div>
+          </div>
+        </details>
+        <div class="more-row">
+          <div><p class="fine" data-i="pvNote">The brands didn’t commission these layouts. I haven’t measured their effect on sales.</p></div>
+          <a class="action" href="#contact"><span data-i="pvBtn">Discuss a project</span><svg class="icon" aria-hidden="true"><use href="#i-forward"></use></svg></a>
+        </div>
+      </div>
+    </section>
 
-<section id="komplekt" class="sec" style="padding: 110px 0 100px; background: #2A0F24; color: #F4F2EC;">
-<div class="stack-md" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; padding: 0 clamp(16px, 3.6cqi, 52px) 56px;">
-<div style="grid-column: 1 / -1; min-width: 0;"><span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #DFF15A;">02 · {{t.kTag}}</span>
-<h3 class="wide" style="margin: 14px 0 0; font-weight: 900; font-size: clamp(52px, 9.6cqi, 150px); line-height: 0.86; letter-spacing: -0.045em; text-transform: uppercase; color: #DFF15A;">Komplekt</h3></div>
-<div class="sec-p" style="min-width: 0;">
-<p style="margin: 0; font-size: clamp(17px, 1.5cqi, 21px); line-height: 1.5; color: #E3DADF;">{{t.kP}}</p>
-<div style="margin-top: 22px; font-size: 15px; font-weight: 600; line-height: 1.55;"><sc-for list="{{t.kFacts}}" as="k" hint-placeholder-count="3"><span class="kf">{{k.v}}</span></sc-for></div>
-</div>
-</div>
-<div id="web" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 clamp(16px, 3.6cqi, 52px) 28px; padding-bottom: 16px; border-bottom: 1.5px solid #F4F2EC30;">
-<span class="cond" style="font-size: 22px; font-weight: 800; text-transform: uppercase; color: #DFF15A;">{{t.rdH}}</span><span style="font-size: 13px; color: #CFC6CC;">odyag.komplekt.ua</span>
-</div>
-<div style="padding: 0 clamp(16px, 3.6cqi, 52px) 36px; margin-top: -8px;">
-<details class="how" style="">
-<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
-<div class="how-body">
-<div class="how-side">
-<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.home.task}}</p></div>
-<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.home.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
-</div>
-<ol class="how-steps"><sc-for list="{{proc.home.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
-<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.home.result}}</p><p class="how-ai">{{proc.home.ai}}</p></div>
-</div>
-</details>
-</div>
-<div class="two stack-md" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 44px; align-items: center; padding: 0 clamp(16px, 3.6cqi, 52px);">
-<div class="ba" ref="{{setBA}}" onPointerDown="{{baDown}}" onPointerMove="{{baMove}}" onPointerUp="{{baUp}}" onPointerCancel="{{baUp}}" style="position: relative; aspect-ratio: 3 / 2; max-width: 100%; margin: 0; border-radius: 22px; overflow: hidden; background: #3A1A33; cursor: ew-resize; touch-action: pan-y; user-select: none;">
-<img src="img/fcf6895f34155d6fb926c3af97d8c18e.webp" alt="{{t.baAfterAlt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;">
-<img ref="{{setBefore}}" src="img/9eba75437b1c2adc442bf3073b3cdc65.webp" alt="{{t.baBeforeAlt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; clip-path: inset(0 50% 0 0); will-change: clip-path;">
-<span ref="{{setBLbl}}" class="cond" style="position: absolute; left: 18px; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: #2A0F24; color: #F4F2EC; font-size: 16px; font-weight: 800; text-transform: uppercase; pointer-events: none;">{{t.before}}</span>
-<span ref="{{setALbl}}" class="cond" style="position: absolute; right: 18px; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: #DFF15A; color: #2A0F24; font-size: 16px; font-weight: 800; text-transform: uppercase; pointer-events: none;">{{t.after}}</span>
-<div ref="{{setLine}}" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #DFF15A; pointer-events: none; will-change: left;">
-<span class="knob" style="position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #DFF15A; color: #2A0F24; display: grid; place-items: center; font-size: 22px; font-weight: 700; box-shadow: 0 10px 30px -8px #00000080;">⇆</span>
-</div>
-<input type="range" id="ba-range" min="0" max="100" step="1" defaultValue="50" aria-label="{{t.baRange}}" onInput="{{baInput}}" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none;">
-</div>
-<div style="min-width: 0;">
-<span style="font-size: 13px; font-weight: 700; color: #DFF15A; font-variant-numeric: tabular-nums;">{{t.featured}}</span>
-<h3 class="cond" style="margin: 12px 0 14px; font-size: clamp(32px, 3.6cqi, 54px); font-weight: 800; text-transform: uppercase; line-height: 0.95;">{{t.caseH}}</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #E3DADF;">{{t.caseP}}</p>
-<ul style="margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 0; border-bottom: 1.5px solid #F4F2EC26;">
-<sc-for list="{{t.bullets}}" as="b" hint-placeholder-count="4"><li style="display: flex; gap: 14px; padding: 13px 0; border-top: 1.5px solid #F4F2EC26; font-size: 15px;"><span style="color: #DFF15A;">→</span>{{b.v}}</li></sc-for>
-</ul>
-</div>
-</div>
-</section>
+    <section id="flyers" class="page-section" aria-labelledby="print-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="category" data-i="print">Print design</p><h2 id="print-title" data-i="flyH">Komplekt and Kombez</h2></div>
+          <p class="summary" data-i="flySub">I designed over 100 flyers for Komplekt and Kombez. Here are four winter campaigns, each shown in both brands’ colours.</p>
+        </div>
+        <details class="process">
+          <summary><span data-i="proc.flyers.button">How I adapted each flyer for two brands</span><span class="sign"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></summary>
+          <div class="process-content">
+            <div><h4 data-i="taskL">Brief</h4><p data-i="proc.flyers.task">Create two versions of each seasonal offer for business customers, one for Komplekt and one for Kombez</p><h4 data-i="toolsL">Tools</h4><p><span data-i="proc.flyers.tools.0">Figma</span>, <span data-i="proc.flyers.tools.1">Photoshop</span>, <span data-i="proc.flyers.tools.2">ChatGPT</span>, <span data-i="proc.flyers.tools.3">Claude</span>, <span data-i="proc.flyers.tools.4">mockups</span></p></div>
+            <ol>
+              <li><h4 data-i="proc.flyers.steps.0.0">Offer</h4><p data-i="proc.flyers.steps.0.1">I chose which offer to emphasise, such as a price per pair or a free parka with a bulk order</p></li>
+              <li><h4 data-i="proc.flyers.steps.1.0">Imagery</h4><p data-i="proc.flyers.steps.1.1">I used AI for some backgrounds. On the winter flyer, the parka rises out of a gift box.</p></li>
+              <li><h4 data-i="proc.flyers.steps.2.0">Two versions</h4><p data-i="proc.flyers.steps.2.1">I kept the photos and prices in place and changed the logo and accent colour for each brand in Figma</p></li>
+              <li><h4 data-i="proc.flyers.steps.3.0">Production</h4><p data-i="proc.flyers.steps.3.1">After retouching in Photoshop, I exported files for print and messaging apps and made mockups for the presentation</p></li>
+            </ol>
+            <div><h4 data-i="resultL">Result</h4><p data-i="proc.flyers.result">Each campaign has a green Komplekt version and a red Kombez version</p></div>
+          </div>
+        </details>
+        <div class="prints">
+          <figure class="print-art">
+            <a class="art-link" data-gallery="print" data-name="flyer-portovyk" href="img/flyer-portovyk.webp">
+              <span class="art-frame"><img src="img/flyer-portovyk.webp" data-alt="flyerAlt.0" alt="Red and black workwear on green and red versions of the Portovyk flyer" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong><span data-i="flyers.0.0">Portovyk</span></strong><span data-i="flyers.0.1">Insulated jacket and bib trousers</span></span>
+            </a>
+          </figure>
+          <figure class="print-art">
+            <a class="art-link" data-gallery="print" data-name="flyer-winter" href="img/flyer-winter.webp">
+              <span class="art-frame"><img src="img/flyer-winter.webp" data-alt="flyerAlt.1" alt="A black parka rising out of a gift box on the two winter flyers" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong><span data-i="flyers.1.0">Winter offer</span></strong><span data-i="flyers.1.1">Free parka with a bulk order</span></span>
+            </a>
+          </figure>
+          <figure class="print-art">
+            <a class="art-link" data-gallery="print" data-name="flyer-gloves" href="img/flyer-gloves.webp">
+              <span class="art-frame"><img src="img/flyer-gloves.webp" data-alt="flyerAlt.2" alt="An orange glove above four glove models and their prices" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong><span data-i="flyers.2.0">Winter gloves</span></strong><span data-i="flyers.2.1">Four models with prices per pair</span></span>
+            </a>
+          </figure>
+          <figure class="print-art">
+            <a class="art-link" data-gallery="print" data-name="flyer-footwear" href="img/flyer-footwear.webp">
+              <span class="art-frame"><img src="img/flyer-footwear.webp" data-alt="flyerAlt.3" alt="Four pairs of black work boots on a snowy background" loading="lazy" decoding="async"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong><span data-i="flyers.3.0">Safety boots</span></strong><span data-i="flyers.3.1">Four styles for work crews</span></span>
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-<section id="products" class="pv sec has-melt" aria-labelledby="pv-title" style="padding: 150px clamp(16px, 3.6cqi, 52px) 150px;">
-<div class="melt top" aria-hidden="true" style="--c: #2A0F24;"></div>
-<div class="melt bot" aria-hidden="true" style="--c: #2A0F24;"></div>
-<div class="pv-top"><span>Kai Merzin <span style="color: #EDE8EE80;">/ {{t.pvCrumb}}</span></span><span style="color: #DDEB46;">{{t.pvEyebrow}}</span></div>
-<div class="pv-head">
-<h2 id="pv-title" class="cond pv-h">{{t.pvH1}}<br>{{t.pvH2}}</h2>
-<div style="min-width: 0; padding-bottom: 8px;">
-<p style="margin: 0; max-width: 34ch; font-size: clamp(18px, 1.7cqi, 25px); line-height: 1.4; color: #EDE8EE;">{{t.pvIntro}}</p>
-<p style="margin: 16px 0 0; font-size: 14px; color: #EDE8EE99;">{{t.pvTags}}</p>
-</div>
-</div>
+    <section id="concepts" class="page-section" aria-labelledby="concepts-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="category" data-i="homepages">10 homepage designs</p><h2 id="concepts-title" data-i="concepts">Website concepts</h2></div>
+          <p class="summary" data-i="cDesc">For each workwear shop, I chose what customers would see first. My Strauss design opens with a workshop photo, Proforto with catalogue filters and Würth MODYF with an outfit builder.</p>
+        </div>
+        <details class="process">
+          <summary><span data-i="proc.concepts.button">How I planned the ten homepages</span><span class="sign"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></summary>
+          <div class="process-content">
+            <div><h4 data-i="taskL">Brief</h4><p data-i="proc.concepts.task">Explore how a workwear shop could help people choose a single item or put together an outfit</p><h4 data-i="toolsL">Tools</h4><p><span data-i="proc.concepts.tools.0">Figma</span>, <span data-i="proc.concepts.tools.1">Photoshop</span>, <span data-i="proc.concepts.tools.2">ChatGPT</span>, <span data-i="proc.concepts.tools.3">Claude</span>, <span data-i="proc.concepts.tools.4">mockups</span></p></div>
+            <ol>
+              <li><h4 data-i="proc.concepts.steps.0.0">Research</h4><p data-i="proc.concepts.steps.0.1">I compared each brand’s website with competing workwear shops in Ukraine and across Europe</p></li>
+              <li><h4 data-i="proc.concepts.steps.1.0">First screen</h4><p data-i="proc.concepts.steps.1.1">For each brand I chose what visitors would see first and sketched the order of the sections below</p></li>
+              <li><h4 data-i="proc.concepts.steps.2.0">Page design</h4><p data-i="proc.concepts.steps.2.1">I set the grid and type in Figma and prepared the images in Photoshop. I used AI for some backgrounds.</p></li>
+              <li><h4 data-i="proc.concepts.steps.3.0">Presentation</h4><p data-i="proc.concepts.steps.3.1">I exported each layout at full length and used device mockups to show selected designs in context</p></li>
+            </ol>
+            <div><h4 data-i="resultL">Result</h4><p data-i="proc.concepts.result">Eight designs are in English. The Delta Plus and CERVA concepts are in Ukrainian.</p></div>
+          </div>
+        </details>
+        <div class="concept-wall">
+          <div class="index" data-label="index" aria-label="Project index" role="group">
+              <a href="img/blaklader.webp" data-gallery="concept" data-name="blaklader" data-lang="EN" aria-current="true"><span class="num">01</span><strong>Blåkläder</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/portwest.webp" data-gallery="concept" data-name="portwest" data-lang="EN"><span class="num">02</span><strong>Portwest</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/strauss.webp" data-gallery="concept" data-name="strauss" data-lang="EN"><span class="num">03</span><strong>Strauss</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/wurth-modyf.webp" data-gallery="concept" data-name="wurth-modyf" data-lang="EN"><span class="num">04</span><strong>Würth MODYF</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/helly-hansen.webp" data-gallery="concept" data-name="helly-hansen" data-lang="EN"><span class="num">05</span><strong>Helly Hansen Workwear</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/oxwork.webp" data-gallery="concept" data-name="oxwork" data-lang="EN"><span class="num">06</span><strong>Oxwork</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/mascot.webp" data-gallery="concept" data-name="mascot" data-lang="EN"><span class="num">07</span><strong>MASCOT</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/proforto.webp" data-gallery="concept" data-name="proforto" data-lang="EN"><span class="num">08</span><strong>Proforto</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/delta-plus.webp" data-gallery="concept" data-name="delta-plus" data-lang="UA"><span class="num">09</span><strong>Delta Plus</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+              <a href="img/cerva.webp" data-gallery="concept" data-name="cerva" data-lang="UA"><span class="num">10</span><strong>CERVA</strong><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a>
+          </div>
+          <div class="proof">
+            <a id="preview" class="art-link" href="img/blaklader.webp">
+              <span class="art-frame"><img src="img/blaklader.webp" alt="Blåkläder · A black headline on yellow beside a vertical menu" loading="lazy"><span class="reveal-action" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></span>
+              <span class="caption"><strong>Blåkläder</strong><span>Homepage concept · English</span></span>
+              <span class="concept-description">A black headline on yellow beside a vertical menu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div>
-<details class="how how-pv" style="">
-<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
-<div class="how-body">
-<div class="how-side">
-<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.pv.task}}</p></div>
-<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.pv.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
-</div>
-<ol class="how-steps"><sc-for list="{{proc.pv.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
-<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.pv.result}}</p><p class="how-ai">{{proc.pv.ai}}</p></div>
-</div>
-</details>
-</div>
-<div class="pv-body">
-<div style="min-width: 0;">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-<div class="tabs" role="tablist" aria-label="{{t.pvTabsLabel}}">
-<sc-for list="{{pvTabs}}" as="p" hint-placeholder-count="3"><button type="button" role="tab" class="{{p.cls}}" aria-selected="{{p.sel}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for>
-</div>
-<span style="flex: none; font-size: 16px; color: #EDE8EECC; font-variant-numeric: tabular-nums;">{{pvCount}}</span>
-</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 12px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;">
-<div style="display: flex; justify-content: space-between; gap: 8px;"><b style="font-weight: 700;">{{t.pvBefore}}</b><span class="hide-sm" style="color: #EDE8EE99;">{{t.pvBeforeSub}}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 8px;"><b style="font-weight: 700;">{{t.pvAfter}}</b><span class="hide-sm" style="color: #EDE8EE99;">{{t.pvAfterSub}}</span></div>
-</div>
-<div class="pvf" ref="{{setPV}}" onPointerDown="{{pvDown}}" onPointerMove="{{pvMove}}" onPointerUp="{{pvUp}}" onPointerCancel="{{pvUp}}">
-<sc-for list="{{pvLayers}}" as="p" hint-placeholder-count="3">
-<div class="pvl" style="opacity: {{p.op}};" aria-hidden="{{p.hid}}">
-<img src="{{p.after}}" alt="{{p.afterAlt}}" draggable="false">
-<img data-pvb="1" ref="{{setPVB}}" src="{{p.before}}" alt="{{p.beforeAlt}}" draggable="false" style="clip-path: inset(0 50% 0 0);">
-</div>
-</sc-for>
-<div class="pv-line" ref="{{setPVLine}}" aria-hidden="true" style="left: 50%;"><span class="pv-knob">‹›</span></div>
-<input type="range" id="pv-range" min="0" max="100" step="1" defaultValue="50" aria-label="{{t.pvRange}}" onInput="{{pvInput}}" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none;">
-</div>
-<div class="row-cap" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 20px; border-bottom: 1px solid #EDE8EE2E; font-size: 14px; color: #EDE8EEB3;">
-<span>{{pvCaption}}</span><span>{{t.pvConcept}}</span>
-</div>
-</div>
-<div style="min-width: 0;">
-<div style="padding: 13px 0 22px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #DDEB46;">{{t.pvBenH}}</div>
-<div style="border-bottom: 1px solid #EDE8EE2E;">
-<sc-for list="{{t.pvBen}}" as="b" hint-placeholder-count="4">
-<div class="pv-ben"><span style="font-size: 13px; color: #DDEB46; font-variant-numeric: tabular-nums; padding-top: 6px;">{{b.n}}</span><div><h3 style="margin: 0 0 8px; font-size: clamp(19px, 1.65cqi, 24px); font-weight: 600; line-height: 1.2; color: #F6F2F6;">{{b.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #EDE8EEB3;">{{b.p}}</p></div></div>
-</sc-for>
-</div>
-</div>
-</div>
+  <footer class="page-section tint" id="contact">
+    <div class="wrap">
+      <h2 data-i="contactHeading">Get in touch</h2>
+      <div class="email">
+        <a class="mail" href="mailto:mizutokiru@gmail.com">mizutokiru@gmail.com</a>
+        <button type="button" class="circle" id="copy-email" aria-describedby="copy-status" data-label="copy" aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+        <span id="copy-status" role="status"></span>
+      </div>
+      <p class="muted" data-i="more">I can share more work on request</p>
+      <div class="contact-grid">
+          <a href="https://t.me/seenthangl" target="_blank" rel="noopener noreferrer"><span>Telegram<svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></span><small>@seenthangl</small></a>
+          <a href="https://wa.me/491633931198" target="_blank" rel="noopener noreferrer"><span>WhatsApp<svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></span><small>+49 163 3931198</small></a>
+          <a href="https://www.instagram.com/kai.merzin/" target="_blank" rel="noopener noreferrer"><span>Instagram<svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></span><small>@kai.merzin</small></a>
+          <a href="tel:+491633931198"><span class="sr-only" data-i="call">Call</span><span>+49 163 3931198<svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></span><small><span data-i="ctHours1">Munich 08:00–00:00</span><br><span data-i="ctHours2">Kyiv 09:00–01:00</span></small></a>
+      </div>
+      <div class="footnote">
+        <span>© 2026 Kai Merzin (Kyrylo Mirzaliiev) · <span data-i="city">Munich</span></span>
+        <span data-i="disclaimer">I created the homepage and product concepts independently of the brands shown</span>
+        <a href="#top"><span data-i="toTop">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
 
-<div class="pv-ctarow" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 56px; padding-top: 30px; border-top: 1px solid #EDE8EE2E;">
-<div style="min-width: 0;">
-<h3 class="cond" style="margin: 0; font-size: clamp(34px, 4cqi, 60px); font-weight: 900; line-height: .92; text-transform: uppercase; color: #F6F2F6; text-wrap: balance;">{{t.pvCta}}</h3>
-<p style="margin: 14px 0 0; font-size: 13px; color: #EDE8EE80;">{{t.pvNote}}</p>
-</div>
-<a href="#contact" onClick="{{goContact}}" class="pv-cta">{{t.pvBtn}} <span aria-hidden="true">↗</span></a>
-</div>
-</section>
-
-<section id="flyers" class="sec lime-bottom has-melt" style="padding: 100px 0 250px; color: #F4F2EC;">
-<div class="melt bot" aria-hidden="true" style="--c: #DFF15A;"></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 clamp(16px, 3.6cqi, 52px) 28px; padding-bottom: 16px; border-bottom: 1.5px solid #F4F2EC30;"><span class="cond" style="font-size: 22px; font-weight: 800; text-transform: uppercase; color: #DFF15A;">{{t.flyH}}</span><span style="font-size: 13px; color: #CFC6CC;">{{t.flySub}}</span></div>
-<div style="padding: 0 clamp(16px, 3.6cqi, 52px) 36px; margin-top: -8px;">
-<details class="how" style="">
-<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
-<div class="how-body">
-<div class="how-side">
-<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.flyers.task}}</p></div>
-<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.flyers.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
-</div>
-<ol class="how-steps"><sc-for list="{{proc.flyers.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
-<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.flyers.result}}</p><p class="how-ai">{{proc.flyers.ai}}</p></div>
-</div>
-</details>
-</div>
-<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; padding: 0 clamp(16px, 3.6cqi, 52px); margin-bottom: 0;">
-<sc-for list="{{flyers}}" as="f" hint-placeholder-count="4">
-<figure style="margin: 0; min-width: 0;">
-<div style="aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; background: #1E1B1F;"><img src="{{f.src}}" alt="{{f.alt}}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
-<figcaption class="row-cap" style="display: flex; justify-content: space-between; gap: 12px; padding-top: 14px;"><span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #DFF15A; margin-right: 10px;">{{f.n}}</span>{{f.h}}</span><span style="font-size: 13px; color: #CFC6CC;">{{f.p}}</span></figcaption>
-</figure>
-</sc-for>
-</div>
-<div id="concepts" class="gap-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 140px; padding: 0 clamp(16px, 3.6cqi, 52px) 28px;">
-<div><span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #DFF15A;">03</span>
-<h3 class="wide" style="margin: 14px 0 0; font-weight: 900; font-size: clamp(32px, 4.6cqi, 68px); line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; color: #DFF15A;">{{t.concepts}}</h3></div>
-<span style="font-size: 13px; color: #CFC6CC;">{{t.homepages}}</span>
-</div>
-<div style="padding: 0 clamp(16px, 3.6cqi, 52px) 36px;">
-<details class="how" style="">
-<summary><span class="how-plus" aria-hidden="true">+</span>{{t.howBtn}}</summary>
-<div class="how-body">
-<div class="how-side">
-<div><span class="how-lbl">{{t.taskL}}</span><p class="how-task">{{proc.concepts.task}}</p></div>
-<div><span class="how-lbl">{{t.toolsL}}</span><div class="how-tools"><sc-for list="{{proc.concepts.tools}}" as="x" hint-placeholder-count="4"><span>{{x.v}}</span></sc-for></div></div>
-</div>
-<ol class="how-steps"><sc-for list="{{proc.concepts.steps}}" as="x" hint-placeholder-count="4"><li><span class="how-n">{{x.n}}</span><b>{{x.h}}</b><p>{{x.p}}</p></li></sc-for></ol>
-<div class="how-res"><span class="how-lbl">{{t.resultL}}</span><p>{{proc.concepts.result}}</p><p class="how-ai">{{proc.concepts.ai}}</p></div>
-</div>
-</details>
-</div>
-<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; padding: 0 clamp(16px, 3.6cqi, 52px);">
-<sc-for list="{{sites}}" as="s" hint-placeholder-count="10">
-<a href="#steikon" style="display: block; min-width: 0; color: #F4F2EC;">
-<div style="position: relative; border-radius: 14px; overflow: hidden; background: #3A1A33;">
-<img src="{{s.src}}" alt="{{s.alt}}" loading="lazy" style="display: block; width: 100%; height: auto;">
-<span aria-hidden="true" style="position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #DFF15A; color: #2A0F24; font-size: 20px;">↗</span>
-</div>
-<div class="row-cap" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px;">
-<span class="cond" style="font-size: 24px; font-weight: 800; text-transform: uppercase;"><span style="color: #DFF15A; margin-right: 10px; font-variant-numeric: tabular-nums;">{{s.n}}</span>{{s.title}}</span>
-<span style="font-size: 13px; color: #CFC6CC; white-space: nowrap;">{{s.meta}}</span>
-</div>
-</a>
-</sc-for>
-</div>
-</section>
-
-<footer id="contact" style="padding: 120px clamp(16px, 3.6cqi, 52px) 28px;">
-<p style="margin: 0 0 40px; max-width: 52ch; font-size: clamp(16px, 1.4cqi, 20px); line-height: 1.45;">{{t.selNote}}</p>
-<p class="cond" style="margin: 0 0 12px; font-size: 22px; font-weight: 800; text-transform: uppercase;">{{t.navContact}}</p>
-<a href="mailto:mizutokiru@gmail.com" class="wide mail">mizutokiru@gmail.com</a>
-<div class="ct">
-<a class="ctc half" href="https://t.me/seenthangl" target="_blank" rel="noopener"><span style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;">{{t.ctWrite}}<span class="arr" aria-hidden="true">↗</span></span><span><span class="cond halft" style="display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1;">Telegram<svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.8 2.8 11.1l5.9 2.1 2.2 6.6 3.3-4.1 5 3.7z"></path><path d="M8.7 13.2 21.5 3.8l-8.2 11.9"></path></svg></span><span style="font-size: 14px;">@seenthangl</span></span></a>
-<a class="ctc half" href="https://wa.me/491633931198" target="_blank" rel="noopener"><span style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;">{{t.ctWrite}}<span class="arr" aria-hidden="true">↗</span></span><span><span class="cond halft" style="display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1;">WhatsApp<svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 20.2l1.3-4.1a8.4 8.4 0 1 1 3.1 2.9z"></path><path d="M9.2 8.3c.1 3.2 3.2 6.3 6.4 6.5l1.2-1.6-2.1-1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1-2.1z" fill="currentColor" stroke-width="1"></path></svg></span><span style="font-size: 14px;">+49 163 3931198</span></span></a>
-<a class="ctc half" href="https://www.instagram.com/kai.merzin/" target="_blank" rel="noopener"><span style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;">{{t.ctFollow}}<span class="arr" aria-hidden="true">↗</span></span><span><span class="cond halft" style="display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1;">Instagram<svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg></span><span style="font-size: 14px;">@kai.merzin</span></span></a>
-<div class="ctc ctc-phone half"><span style="font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #DFF15A;">{{t.ctCall}}</span><span><a href="tel:+491633931198" class="cond halft" style="display: block; font-size: clamp(28px, 2.6cqi, 38px); font-weight: 800; line-height: 1; user-select: all;">+49 163 3931198</a><span style="display: block; margin-top: 10px; font-size: 14px; line-height: 1.45; color: #E3DADF;">{{t.ctHours1}}<br>{{t.ctHours2}}</span></span></div>
-</div>
-<div class="foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 80px; padding-top: 16px; border-top: 1.5px solid #2A0F24; font-size: 12px;">
-<span>© 2026 Kai Merzin (Kyrylo Mirzaliiev) · {{t.city}}</span>
-<span>{{t.disclaimer}}</span>
-<a href="#top">{{t.toTop}}</a>
-</div>
-</footer>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":0.6,"min":0,"max":4,"step":0.1,"section":"Reel"},"radius":{"editor":"range","default":0.6,"min":0.3,"max":1.2,"step":0.01,"section":"Reel"},"depth":{"editor":"range","default":1.1,"min":0.4,"max":3,"step":0.1,"section":"Reel"},"$preview":{"width":1440,"height":10600}}'>
-const DEFAULT_LANG = 'en';
-const T = {
-  en: {
-    howBtn: "How I made it",
-    taskL: "Task",
-    toolsL: "Tools",
-    resultL: "Result",
-    aiNote: "I use ChatGPT and Claude for routine steps such as backgrounds and variations. Layout, typography and final decisions are my own work.",
-    proc: {"steikon": {"task": "Give my metal band one look that works on vinyl, in the subway and on a club wall.", "steps": [["Mood", "I start from the music: lyrics, tempo and the bands we love. I collect a board of old metal covers, posters and textures."], ["Logo first", "The new logo sets the tone: sharp, symmetric and readable from far away, even in black and white."], ["Artwork", "Everything is made by hand in Photoshop, with texture packs I made myself or bought from other designers: grain, paper, concrete, scratches."], ["Real-world check", "Every piece goes into mockups (vinyl, subway, street wall) to check scale and legibility before print."]], "tools": ["Photoshop", "Own texture packs", "Mockups"], "result": "One visual system for the album, merch and every gig poster.", "ai": "No AI in this project: only Photoshop and handmade textures."}, "home": {"task": "The old homepage was crowded: banners, small text and no clear way to the catalogue.", "steps": [["Audit", "I listed what the homepage must do: show the brand, the hero products and lead to the catalogue."], ["Structure", "Wireframe in Figma: one strong headline, two hero products, a shorter menu."], ["Visual", "Real product photos retouched in Photoshop, a strict grid and the brand green."], ["Before / after", "Same screen size before and after, so the difference is easy to judge."]], "tools": ["Figma", "Photoshop"], "result": "A calmer page with one clear path: see the product, open the catalogue."}, "pv": {"task": "Shops get the same supplier photos as their competitors, so the product looks the same everywhere.", "steps": [["Facts first", "I read the spec sheet and pick 3–4 features that matter to the buyer: toe cap, sole, insulation, reflective tape."], ["Background", "Based on the product I create a fitting background, found or generated with AI, that shows where it is used."], ["Layout in Figma", "Callouts, numbers and a short headline on a fixed grid, so a whole range looks like one system."], ["Finish in Photoshop", "Cut-out, shadows, colour match and export for the shop and marketplaces."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude"], "result": "A product image that shows the key features without the spec sheet."}, "flyers": {"task": "Seasonal B2B offers for Komplekt and the Kombez stores: one design, two brand versions.", "steps": [["Product & offer", "I start from the product: what is sold, to whom, and what the price or bonus is."], ["Scene", "I create or find a background that fits the product: snow for winter workwear, a site for safety boots. AI speeds up this step."], ["Layout in Figma", "Big headline, product, 3–4 benefits, price and contacts. Then I swap colours and logo for the second brand."], ["Print-ready", "Retouch and colour in Photoshop, export for print and messengers, and a mockup for the presentation."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude", "Mockups"], "result": "4 campaigns × 2 brands, built as one system."}, "concepts": {"task": "Practice and research: how could workwear brands look with a cleaner, more modern homepage?", "steps": [["Research", "I study the brand’s current site and its competitors in Europe and Ukraine."], ["Concept", "One idea per brand: the main message and the order of the blocks."], ["Design", "Full homepage in Figma: grid, type, components. Images prepared in Photoshop, some backgrounds generated with AI."], ["Presentation", "Exported as a full-length screen and placed into device mockups."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude", "Mockups"], "result": "10 homepage concepts, each with its own structure and main message."}},
-    steikonToc: 'Steikon', komplektToc: 'Komplekt', conceptsToc: 'Website concepts',
-    stCount: '5 works', stDesc: 'Album cover, logo redesign and gig posters for my metal band.', stEyebrow: 'Band artwork',
-    stIntro: 'STEIKON is my metal band. I make all of its visuals: the album cover, the logo and the posters for our shows.',
-    kCount: 'Full-time · 2021–2024', kDesc: 'Homepage redesign, product images and flyers for a workwear manufacturer.',
-    cCount: '10 homepages', cDesc: 'Homepage concepts for European and Ukrainian workwear brands.',
-    kTag: '2021–2024 · Full-time', kP: 'For three years I worked as a marketing and web designer at Komplekt Forward, a Ukrainian workwear manufacturer founded in 1991. I designed the website, product images, catalogues and flyers for Komplekt and the Kombez stores.',
-    kFacts: ['Website & homepage', 'Product images', 'Catalogues', '100+ flyers'], rdH: 'Homepage redesign',
-    role: 'Graphic designer', city: 'Munich', navLabel: 'Main', navWork: 'Work', navAbout: 'About', navContact: 'Contact', langLabel: 'Language',
-    h1a: 'Graphic', h1b: 'Designer', h1Label: 'Graphic designer', tagline: 'Print, packaging and web design for workwear brands and my band STEIKON',
-    faster: 'Faster →', slower: '← Back', backLabel: 'Scroll work back', fwdLabel: 'Scroll work forward', pause: 'Pause motion', play: 'Play motion',
-    photo: 'Your photo', open: 'Open to work • 2026',
-    dBased: 'Based', vBased: 'Munich, Germany', dDesign: 'Designing', vDesign: 'Since 2021', dOpen: 'Open to', vOpen: 'Germany & Ukraine',
-    bio: 'I’m Kai, a graphic designer, now based in Munich. For three years I designed catalogs, flyers, labels and web pages for a workwear maker. Today I work on my own projects and posters for my band STEIKON.',
-    tags: ['Print & packaging', 'Web concepts', 'Product graphics', 'Figma · Photoshop · InDesign · Illustrator'],
-    whatIDo: 'What I do',
-    services: [
-      ['Print & packaging', 'Catalogs, flyers, labels and boxes, ready for production.'],
-      ['Web design', 'Homepage concepts and redesigns, from idea to Figma layout.'],
-      ['Product graphics', 'Product cards with clear callouts for shops and marketplaces.'],
-      ['Music & posters', 'Covers, logos and gig posters for the band STEIKON.']
-    ],
-    expH: 'Experience',
-    exp: [
-      ['Since 2024', 'Own projects & STEIKON', 'Munich'],
-      ['2021–2024', 'Marketing & web designer · Komplekt', 'Full-time'],
-      ['2021–2025', 'College of Informatics · short-cycle bachelor', 'Diploma']
-    ],
-    portfolio: 'Portfolio', selected: 'Selected work · 2021–2026',
-    webCount: '11 projects', webA: 'Web', webB: 'design', webH: 'Web design', webDesc: 'Komplekt homepage redesign and ten homepage concepts for workwear brands.',
-    grCount: '9 projects', grA: 'Graphic', grB: 'design', grH: 'Graphic design', grDesc: 'Flyers for Komplekt and Kombez, plus album cover, logo and gig posters for the band STEIKON.',
-    baAfterAlt: 'Komplekt homepage after the redesign', baBeforeAlt: 'Komplekt homepage before the redesign', before: 'Before', after: 'After', baRange: 'Compare the homepage before and after the redesign',
-    featured: '01 · Featured case', caseH: 'Komplekt · Homepage redesign', caseP: 'Drag the slider to compare the original homepage with the redesign concept.',
-    bullets: ['One bold headline instead of a busy banner', 'Two hero products with direct links', 'Shorter, cleaner navigation', 'Catalogue one click away'],
-    concepts: 'Website concepts', homepages: '10 homepages', siteMeta: 'Homepage concept', siteAlt: 'homepage concept',
-    grSub: 'Flyers for Komplekt & Kombez · STEIKON', stSub: 'Album cover, logo & gig posters',
-    flyH: 'Flyers · Komplekt & Kombez', flySub: 'Best 4 of 100+ flyers · two brand versions each', selNote: 'This is a selection of my best and most recent work. I have made much more, including 100+ flyers. More projects on request.', flyAlt: 'flyer mockup, Komplekt and Kombez versions',
-    flyers: [['Portovyk', 'Product flyer · insulated workwear'], ['Winter offer', 'B2B promo flyer'], ['Insulated gloves', 'Product range flyer'], ['Safety footwear', 'Product range flyer']],
-    g1: 'Album cover · Vinyl', g1alt: 'STEIKON Born of Light vinyl cover mockup',
-    g2: 'Gig poster', g2alt: 'STEIKON Blast of Eternity gig poster in a subway station',
-    g3: 'Show poster', g3alt: 'STEIKON poster in a subway car',
-    g4h: 'Logo redesign', g4: 'Brand identity concept', g4alt: 'STEIKON logo redesign: black folder with red and white logo cards and a symbol',
-    g5h: 'Band Contest final', g5: 'Gig poster · Feierwerk Munich', g5alt: 'Band Contest final poster on a street wall',
-    pvCrumb: 'Selected work', pvEyebrow: 'Product visual design', pvH1: 'More than a', pvH2: 'product photo.',
-    pvIntro: 'An example of how I turn ordinary supplier images into informative product visuals that make technical features easier to understand.',
-    pvTags: 'E-commerce imagery / Infographics / Workwear', pvTabsLabel: 'Projects',
-    pvBefore: '01 / Before', pvBeforeSub: 'Supplier image', pvAfter: '02 / After', pvAfterSub: 'Product infographic',
-    pvRange: 'Compare the supplier photo with the redesigned product visual', pvConcept: 'Independent design concept',
-    pvSupplier: 'supplier photograph', pvInfo: 'redesigned product infographic',
-    pvBenH: 'What the redesign does',
-    pvBen: [
-      ['Stands out from other shops.', 'Many stores use the same supplier photos. The redesign gives the product a look of its own.'],
-      ['Explains the features.', 'Technical details become short, clear callouts right on the image.'],
-      ['Works as a system.', 'One layout and style that can be repeated across a whole product range.'],
-      ['Helps customers choose.', 'Key facts are visible at a glance, so products are easier to compare.']
-    ],
-    pvCta: 'Want to see more of my work?', pvBtn: 'Get in touch', pvNote: 'Independent redesign concepts, not commissioned by the brands. Commercial results were not measured.',
-    alias: 'Kai Merzin is my creative alias. My full name is Kyrylo Mirzaliiev.',
-    pvCat: ['Safety footwear', 'Workwear', 'Winter jacket'],
-    disclaimer: 'Website and product concepts are independent projects, not affiliated with the brands shown.', toTop: 'Back to top ↑',
-    cover: 'web concept',
-    ctWrite: 'Message me', ctFollow: 'Follow', ctCall: 'Call me', ctHours1: '8:00–24:00 Munich time', ctHours2: '9:00–01:00 Kyiv time'
-  },
-  de: {
-    howBtn: "So ist es entstanden",
-    taskL: "Aufgabe",
-    toolsL: "Tools",
-    resultL: "Ergebnis",
-    aiNote: "ChatGPT und Claude nutze ich für Routineschritte wie Hintergründe und Varianten. Layout, Typografie und finale Entscheidungen mache ich selbst.",
-    proc: {"steikon": {"task": "Meiner Metal-Band einen Look geben, der auf Vinyl, in der U-Bahn und an der Clubwand funktioniert.", "steps": [["Stimmung", "Ich starte bei der Musik: Texte, Tempo, unsere Vorbilder. Dazu sammle ich alte Metal-Cover, Plakate und Texturen."], ["Zuerst das Logo", "Das neue Logo gibt den Ton an: scharf, symmetrisch und auch schwarz-weiß aus der Ferne lesbar."], ["Artwork", "Alles entsteht von Hand in Photoshop, mit Textur-Packs, die ich selbst gemacht oder von anderen Designern gekauft habe: Körnung, Papier, Beton, Kratzer."], ["Realitätscheck", "Jede Arbeit kommt in Mockups (Vinyl, U-Bahn, Wand), um Größe und Lesbarkeit vor dem Druck zu prüfen."]], "tools": ["Photoshop", "Eigene Textur-Packs", "Mockups"], "result": "Ein visuelles System für Album, Merch und jedes Konzertplakat.", "ai": "In diesem Projekt keine KI: nur Photoshop und handgemachte Texturen."}, "home": {"task": "Die alte Startseite war überladen: Banner, kleine Schrift und kein klarer Weg zum Katalog.", "steps": [["Analyse", "Ich habe festgelegt, was die Startseite leisten muss: Marke zeigen, Top-Produkte zeigen, zum Katalog führen."], ["Struktur", "Wireframe in Figma: eine starke Headline, zwei Top-Produkte, ein kürzeres Menü."], ["Gestaltung", "Echte Produktfotos, in Photoshop retuschiert, ein strenges Raster und das Markengrün."], ["Vorher / Nachher", "Gleiche Bildschirmgröße vorher und nachher, damit der Unterschied gut sichtbar ist."]], "tools": ["Figma", "Photoshop"], "result": "Eine ruhigere Seite mit einem klaren Weg: Produkt sehen, Katalog öffnen."}, "pv": {"task": "Shops bekommen dieselben Lieferantenfotos wie die Konkurrenz, das Produkt sieht überall gleich aus.", "steps": [["Erst die Fakten", "Ich lese das Datenblatt und wähle 3–4 Merkmale, die für Käufer zählen: Zehenkappe, Sohle, Isolierung, Reflexstreifen."], ["Hintergrund", "Passend zum Produkt erstelle ich einen Hintergrund, gefunden oder mit KI generiert, der den Einsatzort zeigt."], ["Layout in Figma", "Hinweise, Nummern und eine kurze Headline auf festem Raster, damit das ganze Sortiment wie ein System wirkt."], ["Finish in Photoshop", "Freistellen, Schatten, Farbabgleich und Export für Shop und Marktplätze."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude"], "result": "Ein Produktbild, das die wichtigsten Merkmale ohne Datenblatt zeigt."}, "flyers": {"task": "Saisonale B2B-Angebote für Komplekt und die Kombez-Filialen: ein Design, zwei Markenversionen.", "steps": [["Produkt & Angebot", "Ich starte beim Produkt: was verkauft wird, an wen, und welcher Preis oder Bonus gilt."], ["Szene", "Ich erstelle oder finde einen passenden Hintergrund: Schnee für Winterkleidung, eine Baustelle für Sicherheitsschuhe. KI beschleunigt diesen Schritt."], ["Layout in Figma", "Große Headline, Produkt, 3–4 Vorteile, Preis und Kontakte. Danach tausche ich Farben und Logo für die zweite Marke."], ["Druckfertig", "Retusche und Farbe in Photoshop, Export für Druck und Messenger, dazu ein Mockup für die Präsentation."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude", "Mockups"], "result": "4 Kampagnen × 2 Marken, als ein System gebaut."}, "concepts": {"task": "Übung und Recherche: Wie könnten Marken für Arbeitskleidung mit einer klareren, moderneren Startseite aussehen?", "steps": [["Recherche", "Ich analysiere die aktuelle Website der Marke und ihre Wettbewerber in Europa und der Ukraine."], ["Konzept", "Eine Idee pro Marke: die Kernbotschaft und die Reihenfolge der Blöcke."], ["Design", "Komplette Startseite in Figma: Raster, Schrift, Komponenten. Bilder in Photoshop vorbereitet, manche Hintergründe mit KI generiert."], ["Präsentation", "Als Screen in voller Länge exportiert und in Geräte-Mockups gesetzt."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude", "Mockups"], "result": "10 Startseiten-Konzepte, jedes mit eigener Struktur und Kernbotschaft."}},
-    steikonToc: 'Steikon', komplektToc: 'Komplekt', conceptsToc: 'Webseiten-Konzepte',
-    stCount: '5 Arbeiten', stDesc: 'Albumcover, Logo-Redesign und Konzertplakate für meine Metal-Band.', stEyebrow: 'Band-Artwork',
-    stIntro: 'STEIKON ist meine Metal-Band. Ich gestalte alle visuellen Inhalte: das Albumcover, das Logo und die Plakate für unsere Konzerte.',
-    kCount: 'Festanstellung · 2021–2024', kDesc: 'Startseiten-Redesign, Produktbilder und Flyer für einen Hersteller von Arbeitskleidung.',
-    cCount: '10 Startseiten', cDesc: 'Startseiten-Konzepte für europäische und ukrainische Marken für Arbeitskleidung.',
-    kTag: '2021–2024 · Festanstellung', kP: 'Drei Jahre lang war ich Marketing- und Webdesigner bei Komplekt Forward, einem ukrainischen Hersteller von Arbeitskleidung (gegründet 1991). Ich habe die Website, Produktbilder, Kataloge und Flyer für Komplekt und die Kombez-Filialen gestaltet.',
-    kFacts: ['Website & Startseite', 'Produktbilder', 'Kataloge', '100+ Flyer'], rdH: 'Redesign der Startseite',
-    role: 'Grafikdesigner', city: 'München', navLabel: 'Hauptmenü', navWork: 'Arbeiten', navAbout: 'Über mich', navContact: 'Kontakt', langLabel: 'Sprache',
-    h1a: 'Grafik', h1b: 'Designer', h1Label: 'Grafikdesigner', tagline: 'Print, Verpackung und Webdesign für Arbeitskleidungsmarken und meine Band STEIKON',
-    faster: 'Schneller →', slower: '← Zurück', backLabel: 'Arbeiten zurückscrollen', fwdLabel: 'Arbeiten vorscrollen', pause: 'Pause', play: 'Abspielen',
-    photo: 'Foto', open: 'Offen für Jobs • 2026',
-    dBased: 'Wohnort', vBased: 'München, Deutschland', dDesign: 'Design', vDesign: 'Seit 2021', dOpen: 'Offen für', vOpen: 'Deutschland & Ukraine',
-    bio: 'Ich bin Kai, Grafikdesigner in München. Drei Jahre lang habe ich für einen Hersteller von Arbeitskleidung Kataloge, Flyer, Etiketten und Webseiten gestaltet. Heute arbeite ich an eigenen Projekten und an Plakaten für meine Band STEIKON.',
-    alias: 'Kai Merzin ist mein Künstlername. Mit vollem Namen heiße ich Kyrylo Mirzaliiev.',
-    tags: ['Print & Verpackung', 'Webkonzepte', 'Produktgrafik', 'Figma · Photoshop · InDesign · Illustrator'],
-    whatIDo: 'Was ich mache',
-    services: [
-      ['Print & Verpackung', 'Kataloge, Flyer, Etiketten und Kartons, druckfertig aufbereitet.'],
-      ['Webdesign', 'Konzepte und Redesigns von Startseiten, von der Idee bis zum Figma-Layout.'],
-      ['Produktgrafik', 'Produktbilder mit klaren Hinweisen für Shops und Marktplätze.'],
-      ['Musik & Plakate', 'Cover, Logos und Konzertplakate für die Band STEIKON.']
-    ],
-    expH: 'Erfahrung',
-    exp: [
-      ['Seit 2024', 'Eigene Projekte & STEIKON', 'München'],
-      ['2021–2024', 'Marketing & Webdesign · Komplekt', 'Festanstellung'],
-      ['2021–2025', 'College für Informatik · Short-Cycle-Bachelor', 'Abschluss']
-    ],
-    portfolio: 'Portfolio', selected: 'Ausgewählte Arbeiten · 2021–2026',
-    webCount: '11 Projekte', webA: 'Web', webB: 'Design', webH: 'Webdesign', webDesc: 'Redesign der Komplekt-Startseite und zehn Startseiten-Konzepte für Marken für Arbeitskleidung.',
-    grCount: '9 Projekte', grA: 'Grafik', grB: 'Design', grH: 'Grafikdesign', grDesc: 'Flyer für Komplekt und Kombez sowie Albumcover, Logo und Konzertplakate für die Band STEIKON.',
-    baAfterAlt: 'Komplekt-Startseite nach dem Redesign', baBeforeAlt: 'Komplekt-Startseite vor dem Redesign', before: 'Vorher', after: 'Nachher', baRange: 'Startseite vor und nach dem Redesign vergleichen',
-    featured: '01 · Ausgewähltes Projekt', caseH: 'Komplekt · Redesign der Startseite', caseP: 'Ziehen Sie den Regler, um die alte Startseite mit dem Redesign-Konzept zu vergleichen.',
-    bullets: ['Eine starke Headline statt eines überladenen Banners', 'Zwei Top-Produkte mit direkten Links', 'Kürzere, klarere Navigation', 'Katalog mit einem Klick erreichbar'],
-    concepts: 'Webseiten-Konzepte', homepages: '10 Startseiten', siteMeta: 'Startseiten-Konzept', siteAlt: 'Startseiten-Konzept',
-    grSub: 'Flyer für Komplekt & Kombez · STEIKON', stSub: 'Albumcover, Logo & Konzertplakate',
-    flyH: 'Flyer · Komplekt & Kombez', flySub: 'Die besten 4 von über 100 Flyern · je zwei Markenversionen', selNote: 'Hier sehen Sie eine Auswahl meiner besten und neuesten Arbeiten. Insgesamt habe ich viel mehr gestaltet, darunter über 100 Flyer. Weitere Projekte zeige ich gern auf Anfrage.', flyAlt: 'Flyer-Mockup, Versionen für Komplekt und Kombez',
-    flyers: [['Portovyk', 'Produktflyer · Winterarbeitskleidung'], ['Winteraktion', 'B2B-Aktionsflyer'], ['Winterhandschuhe', 'Sortimentsflyer'], ['Sicherheitsschuhe', 'Sortimentsflyer']],
-    g1: 'Albumcover · Vinyl', g1alt: 'Vinyl-Mockup STEIKON Born of Light',
-    g2: 'Konzertplakat', g2alt: 'Plakat STEIKON Blast of Eternity in einer U-Bahn-Station',
-    g3: 'Konzertplakat', g3alt: 'STEIKON-Plakat in einem U-Bahn-Wagen',
-    g4h: 'Logo-Redesign', g4: 'Konzept für die Markenidentität', g4alt: 'STEIKON Logo-Redesign: schwarze Mappe mit Logokarten und Zeichen',
-    g5h: 'Band Contest Finale', g5: 'Konzertplakat · Feierwerk München', g5alt: 'Plakat zum Band Contest Finale an einer Wand',
-    pvCrumb: 'Ausgewählte Arbeiten', pvEyebrow: 'Produktvisualisierung', pvH1: 'Mehr als ein', pvH2: 'Produktfoto.',
-    pvIntro: 'Ein Beispiel dafür, wie ich gewöhnliche Lieferantenfotos in informative Produktbilder verwandle, die technische Merkmale verständlich machen.',
-    pvTags: 'E-Commerce-Bilder / Infografiken / Arbeitskleidung', pvTabsLabel: 'Projekte',
-    pvBefore: '01 / Vorher', pvBeforeSub: 'Lieferantenfoto', pvAfter: '02 / Nachher', pvAfterSub: 'Produktinfografik',
-    pvRange: 'Lieferantenfoto mit dem neuen Produktbild vergleichen', pvConcept: 'Unabhängiges Designkonzept',
-    pvSupplier: 'Lieferantenfoto', pvInfo: 'neue Produktinfografik',
-    pvBenH: 'Was das Redesign leistet',
-    pvBen: [
-      ['Hebt sich von anderen Shops ab.', 'Viele Shops nutzen dieselben Lieferantenfotos. Das Redesign gibt dem Produkt einen eigenen Auftritt.'],
-      ['Erklärt die Merkmale.', 'Technische Details werden zu kurzen, klaren Hinweisen direkt im Bild.'],
-      ['Funktioniert als System.', 'Ein Layout und Stil, der sich für das ganze Sortiment wiederholen lässt.'],
-      ['Hilft bei der Auswahl.', 'Die wichtigsten Fakten sind sofort sichtbar, Produkte lassen sich leichter vergleichen.']
-    ],
-    pvCta: 'Mehr von meiner Arbeit sehen?', pvBtn: 'Kontakt aufnehmen', pvNote: 'Unabhängige Redesign-Konzepte, nicht von den Marken beauftragt. Kommerzielle Ergebnisse wurden nicht gemessen.',
-    pvCat: ['Sicherheitsschuhe', 'Arbeitskleidung', 'Winterjacke'],
-    disclaimer: 'Webseiten- und Produktkonzepte sind unabhängige Projekte und stehen in keiner Verbindung zu den gezeigten Marken.', toTop: 'Nach oben ↑',
-    cover: 'Webkonzept',
-    ctWrite: 'Nachricht senden', ctFollow: 'Folgen', ctCall: 'Anrufen', ctHours1: '8:00–24:00 Uhr (München)', ctHours2: '9:00–01:00 Uhr (Kyjiw)'
-  },
-  uk: {
-    howBtn: "Як я це зробив",
-    taskL: "Задача",
-    toolsL: "Інструменти",
-    resultL: "Результат",
-    aiNote: "ChatGPT і Claude я використовую для рутинних кроків, як-от фони й варіанти. Верстку, типографіку й фінальні рішення роблю сам.",
-    proc: {"steikon": {"task": "Дати моєму метал-гурту єдиний стиль, що працює на вінілі, у метро й на стіні клубу.", "steps": [["Настрій", "Починаю з музики: тексти, темп, гурти, які ми любимо. Збираю дошку зі старих метал-обкладинок, афіш і текстур."], ["Спершу логотип", "Новий логотип задає тон: гострий, симетричний і читабельний здалеку навіть у чорно-білому."], ["Артворк", "Усе зроблено вручну в Photoshop, з паками текстур, які я зробив сам або купив в інших дизайнерів: зерно, папір, бетон, подряпини."], ["Перевірка в реальності", "Кожну роботу ставлю в мокапи (вініл, метро, стіна), щоб перевірити масштаб і читабельність до друку."]], "tools": ["Photoshop", "Власні паки текстур", "Мокапи"], "result": "Одна візуальна система для альбому, мерчу й кожної афіші.", "ai": "У цьому проєкті без ШІ: лише Photoshop і текстури ручної роботи."}, "home": {"task": "Стара головна була перевантажена: банери, дрібний текст і немає чіткого шляху до каталогу.", "steps": [["Аналіз", "Визначив, що має робити головна: показати бренд, головні товари й вести до каталогу."], ["Структура", "Вайрфрейм у Figma: один сильний заголовок, два головні товари, коротше меню."], ["Візуал", "Реальні фото товарів з ретушшю в Photoshop, сувора сітка й фірмовий зелений."], ["До / після", "Однаковий розмір екрана до й після, щоб різницю було легко оцінити."]], "tools": ["Figma", "Photoshop"], "result": "Спокійніша сторінка з одним чітким шляхом: побачити товар, відкрити каталог."}, "pv": {"task": "Магазини отримують ті самі фото постачальника, що й конкуренти, тож товар скрізь виглядає однаково.", "steps": [["Спершу факти", "Читаю специфікацію й обираю 3–4 переваги, важливі для покупця: носок, підошва, утеплення, світловідбивні смуги."], ["Фон", "Під товар створюю відповідний фон, знайдений або згенерований ШІ, який показує, де його використовують."], ["Верстка у Figma", "Виноски, номери й короткий заголовок на фіксованій сітці, щоб увесь асортимент виглядав як одна система."], ["Фініш у Photoshop", "Вирізка, тіні, підгонка кольору й експорт для магазину та маркетплейсів."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude"], "result": "Зображення товару, що показує головні переваги без специфікації."}, "flyers": {"task": "Сезонні B2B-пропозиції для Komplekt і магазинів Комбез: один дизайн, дві версії бренду.", "steps": [["Товар і пропозиція", "Починаю з товару: що продаємо, кому, яка ціна чи бонус."], ["Сцена", "Створюю або знаходжу фон під товар: сніг для зимового спецодягу, будмайданчик для взуття. ШІ пришвидшує цей крок."], ["Верстка у Figma", "Великий заголовок, товар, 3–4 переваги, ціна й контакти. Потім змінюю кольори й лого для другого бренду."], ["Готово до друку", "Ретуш і колір у Photoshop, експорт для друку й месенджерів, мокап для презентації."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude", "Мокапи"], "result": "4 кампанії × 2 бренди, зібрані як одна система."}, "concepts": {"task": "Практика й дослідження: як могли б виглядати бренди спецодягу з чистішою, сучаснішою головною?", "steps": [["Дослідження", "Вивчаю поточний сайт бренду та конкурентів у Європі й Україні."], ["Концепт", "Одна ідея на бренд: головне повідомлення й порядок блоків."], ["Дизайн", "Повна головна у Figma: сітка, шрифти, компоненти. Зображення готую в Photoshop, частину фонів генерую ШІ."], ["Презентація", "Експорт на всю довжину екрана й розміщення в мокапах пристроїв."]], "tools": ["Figma", "Photoshop", "ChatGPT", "Claude", "Мокапи"], "result": "10 концептів головної, кожен зі своєю структурою й головним повідомленням."}},
-    steikonToc: 'Steikon', komplektToc: 'Komplekt', conceptsToc: 'Концепти сайтів',
-    stCount: '5 робіт', stDesc: 'Обкладинка альбому, редизайн логотипа та афіші для мого метал-гурту.', stEyebrow: 'Візуал гурту',
-    stIntro: 'STEIKON — мій метал-гурт. Я створюю всі його візуали: обкладинку альбому, логотип і афіші концертів.',
-    kCount: 'Повна зайнятість · 2021–2024', kDesc: 'Редизайн головної, зображення товарів і листівки для виробника спецодягу.',
-    cCount: '10 головних сторінок', cDesc: 'Концепти головних сторінок для європейських і українських брендів спецодягу.',
-    kTag: '2021–2024 · Повна зайнятість', kP: 'Три роки я працював маркетологом і вебдизайнером у Komplekt Forward — українському виробнику спецодягу, заснованому 1991 року. Я створював сайт, зображення товарів, каталоги та листівки для Komplekt і магазинів Комбез.',
-    kFacts: ['Сайт і головна сторінка', 'Зображення товарів', 'Каталоги', '100+ листівок'], rdH: 'Редизайн головної',
-    role: 'Графічний дизайнер', city: 'Мюнхен', navLabel: 'Головне меню', navWork: 'Роботи', navAbout: 'Про мене', navContact: 'Контакти', langLabel: 'Мова',
-    h1a: 'Графічний', h1b: 'Дизайнер', h1Label: 'Графічний дизайнер', tagline: 'Друк, пакування та вебдизайн для брендів спецодягу й мого гурту STEIKON',
-    faster: 'Швидше →', slower: '← Назад', backLabel: 'Прокрутити роботи назад', fwdLabel: 'Прокрутити роботи вперед', pause: 'Пауза', play: 'Відтворити',
-    photo: 'Ваше фото', open: 'Відкритий до роботи • 2026',
-    dBased: 'Місто', vBased: 'Мюнхен, Німеччина', dDesign: 'У дизайні', vDesign: 'З 2021 року', dOpen: 'Робота', vOpen: 'Німеччина та Україна',
-    bio: 'Я Кай, графічний дизайнер, зараз живу в Мюнхені. Три роки я створював каталоги, листівки, етикетки та вебсторінки для виробника спецодягу. Зараз працюю над власними проєктами та постерами для свого гурту STEIKON.',
-    tags: ['Друк і пакування', 'Веб-концепти', 'Продуктова графіка', 'Figma · Photoshop · InDesign · Illustrator'],
-    whatIDo: 'Що я роблю',
-    services: [
-      ['Друк і пакування', 'Каталоги, листівки, етикетки та коробки, готові до друку.'],
-      ['Вебдизайн', 'Концепти та редизайни головних сторінок, від ідеї до макета у Figma.'],
-      ['Продуктова графіка', 'Картки товарів із чіткими виносками для магазинів і маркетплейсів.'],
-      ['Музика й афіші', 'Обкладинки, логотипи та афіші для гурту STEIKON.']
-    ],
-    expH: 'Досвід',
-    exp: [
-      ['З 2024', 'Власні проєкти та STEIKON', 'Мюнхен'],
-      ['2021–2024', 'Маркетолог і вебдизайнер · Komplekt', 'Повна зайнятість'],
-      ['2021–2025', 'Коледж інформатики · молодший бакалавр', 'Диплом']
-    ],
-    portfolio: 'Портфоліо', selected: 'Вибрані роботи · 2021–2026',
-    webCount: '11 проєктів', webA: 'Веб', webB: 'дизайн', webH: 'Вебдизайн', webDesc: 'Редизайн головної Komplekt і десять концептів сайтів для брендів спецодягу.',
-    grCount: '9 проєктів', grA: 'Графічний', grB: 'дизайн', grH: 'Графічний дизайн', grDesc: 'Листівки для Komplekt і Комбез, а також обкладинка, логотип і афіші для гурту STEIKON.',
-    baAfterAlt: 'Головна Komplekt після редизайну', baBeforeAlt: 'Головна Komplekt до редизайну', before: 'До', after: 'Після', baRange: 'Порівняти головну до та після редизайну',
-    featured: '01 · Головний кейс', caseH: 'Komplekt · Редизайн головної', caseP: 'Перетягніть повзунок, щоб порівняти стару головну з концептом редизайну.',
-    bullets: ['Один сильний заголовок замість перевантаженого банера', 'Два головні товари з прямими посиланнями', 'Коротше й чистіше меню', 'Каталог в один клік'],
-    concepts: 'Концепти сайтів', homepages: '10 головних сторінок', siteMeta: 'Концепт головної', siteAlt: 'концепт головної сторінки',
-    grSub: 'Листівки для Komplekt і Комбез · STEIKON', stSub: 'Обкладинка, логотип і афіші',
-    flyH: 'Листівки · Komplekt і Комбез', flySub: 'Найкращі 4 зі 100+ листівок · по дві версії бренду', selNote: 'Тут добірка моїх найкращих і останніх робіт. Загалом я зробив значно більше, зокрема понад 100 листівок. Інші проєкти покажу на запит.', flyAlt: 'мокап листівки, версії для Komplekt і Комбез',
-    flyers: [['Портовик', 'Листівка товару · утеплений спецодяг'], ['Зимова акція', 'Акційна листівка для підприємств'], ['Утеплені рукавички', 'Листівка асортименту'], ['Захисне взуття', 'Листівка асортименту']],
-    g1: 'Обкладинка альбому · Вініл', g1alt: 'Мокап вінілу STEIKON Born of Light',
-    g2: 'Афіша концерту', g2alt: 'Афіша STEIKON Blast of Eternity у метро',
-    g3: 'Афіша виступу', g3alt: 'Постер STEIKON у вагоні метро',
-    g4h: 'Редизайн логотипа', g4: 'Концепт айдентики', g4alt: 'Редизайн логотипа STEIKON: папка з картками логотипа та знаком',
-    g5h: 'Band Contest · фінал', g5: 'Афіша · Feierwerk, Мюнхен', g5alt: 'Афіша фіналу Band Contest на стіні',
-    pvCrumb: 'Вибрані роботи', pvEyebrow: 'Дизайн товарних візуалів', pvH1: 'Більше, ніж', pvH2: 'фото товару.',
-    pvIntro: 'Приклад того, як я перетворюю звичайні фото від постачальника на інформативні візуали, що роблять технічні переваги товару зрозумілими.',
-    pvTags: 'Візуали для e-commerce / Інфографіка / Спецодяг', pvTabsLabel: 'Проєкти',
-    pvBefore: '01 / До', pvBeforeSub: 'Фото постачальника', pvAfter: '02 / Після', pvAfterSub: 'Інфографіка товару',
-    pvRange: 'Порівняти фото постачальника з новим візуалом товару', pvConcept: 'Незалежний дизайн-концепт',
-    pvSupplier: 'фото постачальника', pvInfo: 'нова інфографіка товару',
-    pvBenH: 'Що дає редизайн',
-    pvBen: [
-      ['Вирізняє серед інших магазинів.', 'Багато магазинів використовують ті самі фото постачальника. Редизайн дає товару власний вигляд.'],
-      ['Пояснює переваги.', 'Технічні деталі стають короткими й зрозумілими виносками прямо на зображенні.'],
-      ['Працює як система.', 'Один макет і стиль, який можна повторити для всього асортименту.'],
-      ['Допомагає обрати.', 'Ключові факти видно одразу, тому товари легше порівнювати.']
-    ],
-    pvCta: 'Хочете побачити більше робіт?', pvBtn: 'Зв’язатися', pvNote: 'Незалежні редизайн-концепти, не замовлені брендами. Комерційні результати не вимірювалися.',
-    alias: 'Kai Merzin — мій творчий псевдонім. Повне ім’я — Kyrylo Mirzaliiev.',
-    pvCat: ['Захисне взуття', 'Робочий одяг', 'Зимова куртка'],
-    disclaimer: 'Концепти сайтів і товарів є незалежними проєктами й не пов’язані з брендами.', toTop: 'Нагору ↑',
-    cover: 'веб-концепт',
-    ctWrite: 'Написати', ctFollow: 'Підписатися', ctCall: 'Телефонуйте', ctHours1: '8:00–24:00 за Мюнхеном', ctHours2: '9:00–01:00 за Києвом'
-  }
-};
-const PV = [
-  { brand: 'Portwest', model: 'FD04', before: 'img/e01fc997f09c5d342986a8b1baa9dfda.webp', after: 'img/e55616346b7f020264be88d189b86779.webp' },
-  { brand: 'Komplekt', model: 'Portovyk', before: 'img/02d0832c4a27388056310861d22b51dd.webp', after: 'img/f7c5081fd4e21cb6a63745707b988af1.webp' },
-  { brand: 'Mascot', model: 'Accelerate', before: 'img/bdc137e8cc3ae9c993d827c8badc9d23.webp', after: 'img/3559f2d7afffb07bb826c41536dbbbd2.webp' }
-];
-class Component extends DCLogic {
-  constructor(p) {
-    super(p);
-    this.state = { paused: false, lang: DEFAULT_LANG, pv: 0 };
-    this.off = 0; this.v = 34; this.target = null; this.mx = 0; this.my = 0; this.visible = true;
-    this.goTo = (id) => (e) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      e.preventDefault();
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const se = document.scrollingElement || document.documentElement;
-      const max = se.scrollHeight - window.innerHeight;
-      if (reduce || max <= 1) { el.scrollIntoView({ behavior: 'auto', block: 'start' }); return; }
-      if (!this.syRun) this.sy = se.scrollTop;
-      this.syT = Math.max(0, Math.min(max, el.getBoundingClientRect().top + se.scrollTop));
-      this.syRun = true;
-    };
-    this.goWeb = this.goTo('web'); this.goGraphic = this.goTo('graphic');
-    this.goSteikon = this.goTo('steikon'); this.goKomplekt = this.goTo('komplekt'); this.goConcepts = this.goTo('concepts');
-    this.goWork = this.goTo('steikon'); this.goAbout = this.goTo('about'); this.goContact = this.goTo('contact');
-    this.setLang = (l) => { this.setState({ lang: l }); try { document.documentElement.lang = l; } catch (_) {} };
-    this.setEn = () => this.setLang('en');
-    this.setUa = () => this.setLang('uk');
-    this.setDe = () => this.setLang('de');
-    this.pick = PV.map((_, i) => () => this.setState({ pv: i }));
-    this.setWrap = (el) => { this.wrap = el; };
-    this.setTrack = (el) => { this.track = el; };
-    this.setCursor = (el) => { this.cur = el; };
-    this.setLabel = (el) => { this.lbl = el; };
-    this.togglePause = () => this.setState({ paused: !this.state.paused });
-    this.nudgeBack = () => { this.v -= 22; };
-    this.nudgeFwd = () => { this.v += 22; };
-    this.onTouchStart = (e) => { this.tx = e.touches[0].clientX; this.dragging = true; };
-    this.onTouchMove = (e) => { if (!this.dragging) return; const x = e.touches[0].clientX; const d = this.tx - x; this.tx = x; this.off += d; this.v = d; };
-    this.onTouchEnd = () => { this.dragging = false; };
-    this.baPos = 50; this.baTarget = 50; this.baDrag = false;
-    this.setBA = (el) => { this.baEl = el; };
-    this.setBefore = (el) => { this.baBefore = el; };
-    this.setLine = (el) => { this.baLine = el; };
-    this.setBLbl = (el) => { this.baBL = el; };
-    this.setALbl = (el) => { this.baAL = el; };
-    this.baSet = (e) => { if (!this.baEl) return; const r = this.baEl.getBoundingClientRect(); this.baTarget = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); };
-    this.baDown = (e) => { this.baDrag = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.baSet(e); };
-    this.baMove = (e) => { if (this.baDrag) this.baSet(e); };
-    this.baUp = () => { this.baDrag = false; };
-    this.baInput = (e) => { this.baTarget = Number(e.target.value); };
-    this.pvPos = 50; this.pvTarget = 50; this.pvDrag = false; this.pvBs = new Set();
-    this.setPV = (el) => { this.pvEl = el; };
-    this.setPVB = (el) => { if (el) { this.pvBs.add(el); el.style.clipPath = 'inset(0 ' + (100 - this.pvPos) + '% 0 0)'; } };
-    this.setPVLine = (el) => { this.pvLine = el; };
-    this.pvSet = (e) => { if (!this.pvEl) return; const r = this.pvEl.getBoundingClientRect(); this.pvTarget = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); };
-    this.pvDown = (e) => { this.pvDrag = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.pvSet(e); };
-    this.pvMove = (e) => { if (this.pvDrag) this.pvSet(e); };
-    this.pvUp = () => { this.pvDrag = false; };
-    this.pvInput = (e) => { this.pvTarget = Number(e.target.value); };
-    this.onMove = (e) => {
-      if (!this.wrap) return;
-      const r = this.wrap.getBoundingClientRect();
-      const k = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      this.mx = (e.clientX - r.left) * (this.wrap.clientWidth / r.width); this.my = (e.clientY - r.top) * (this.wrap.clientHeight / r.height);
-      this.target = (this.props.speed ?? 0.6) + k * 16;
-      if (this.cur) this.cur.style.opacity = '1';
-      const t = T[this.state.lang];
-      if (this.lbl) this.lbl.textContent = k < -0.15 ? t.slower : t.faster;
-    };
-    this.onLeave = () => { this.target = null; if (this.cur) this.cur.style.opacity = '0'; };
-  }
-  base() {
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return (reduce || this.state.paused) ? 0 : (this.props.speed ?? 0.6);
-  }
-  componentDidMount() {
-    try { document.documentElement.lang = this.state.lang; } catch (_) {}
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.v = 0; this.noIntro = true; }
-    if (window.IntersectionObserver && this.wrap) {
-      this.io = new IntersectionObserver((es) => { this.visible = es[0].isIntersecting; });
-      this.io.observe(this.wrap);
-    }
-    // Layout is read only here (on start, resize or when the cards change), never inside the animation frame.
-    this.measure = () => {
-      const t = this.track, w = this.wrap;
-      if (!t || !w) return;
-      this.cards = Array.from(t.children).map((el) => ({ el, c: el.offsetLeft + el.offsetWidth / 2, shade: el.querySelector('.shade'), vis: null }));
-      this.half = t.scrollWidth / 2;
-      this.vw = w.clientWidth;
-      this.cw = this.cards.length ? this.cards[0].el.offsetWidth + 18 : 318;
-    };
-    if (window.ResizeObserver && this.wrap) { this.ro = new ResizeObserver(() => this.measure()); this.ro.observe(this.wrap); if (this.track) this.ro.observe(this.track); }
-    // Smooth page scroll: the wheel sets a target and each frame eases toward it. Touch and keyboard keep native scrolling.
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const se = () => document.scrollingElement || document.documentElement;
-    this.sy = se().scrollTop; this.syT = this.sy; this.syRun = false;
-    this.onWheel = (e) => {
-      if (reduceMotion || e.ctrlKey || e.defaultPrevented) return;
-      const el = se(), max = el.scrollHeight - window.innerHeight;
-      if (max <= 1) return;
-      const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-      if (Math.abs(e.deltaX) > Math.abs(dy)) return;
-      if (!this.syRun) { this.sy = el.scrollTop; this.syT = this.sy; }
-      const nt = Math.max(0, Math.min(max, this.syT + dy));
-      if (nt === this.syT && !this.syRun) return;
-      e.preventDefault();
-      this.syT = nt; this.syRun = true;
-    };
-    this.onScroll = () => { if (!this.syRun) { this.sy = se().scrollTop; this.syT = this.sy; } };
-    this.onKey = () => { this.syRun = false; };
-    window.addEventListener('wheel', this.onWheel, { passive: false });
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    window.addEventListener('keydown', this.onKey);
-    window.addEventListener('touchstart', this.onKey, { passive: true });
-    const r2 = (n) => Math.round(n * 100) / 100;
-    let last = 0;
-    const tick = (now) => {
-      const t = this.track, w = this.wrap;
-      const dt = last ? Math.min(3, Math.max(0.25, (now - last) / (1000 / 60))) : 1;
-      last = now;
-      if (this.syRun) {
-        const el = se();
-        this.sy += (this.syT - this.sy) * (1 - Math.pow(0.9, dt));
-        if (Math.abs(this.syT - this.sy) < 0.5) { this.sy = this.syT; this.syRun = false; }
-        el.scrollTop = this.sy;
-      }
-      if (t && w && this.visible && !document.hidden) {
-        if (!this.cards || !this.cards.length || !this.cards[0].el.isConnected || this.cards.length !== t.children.length) this.measure();
-        this.v += ((this.target ?? this.base()) - this.v) * (1 - Math.pow(0.95, dt));
-        const half = this.half;
-        if (half > 0) this.off = ((this.off + this.v * dt) % half + half) % half;
-        t.style.transform = 'translate3d(' + r2(-this.off) + 'px,0,0)';
-        const vw = this.vw, R = Math.max(vw * (this.props.radius ?? 0.6), this.cw / 0.37), D = this.props.depth ?? 1.1;
-        if (!this.t0) this.t0 = now;
-        const kI = this.noIntro ? 1 : Math.min(1, Math.max(0, (now - this.t0 - 450) / 1600));
-        const ie = 1 - Math.pow(1 - kI, 3);
-        for (const k of this.cards) {
-          const el = k.el;
-          const u = k.c - this.off - vw / 2;
-          const th = u / R, a = Math.abs(th);
-          const show = a <= 1.45;
-          if (show !== k.vis) { el.style.visibility = show ? 'visible' : 'hidden'; k.vis = show; }
-          if (!show) continue;
-          const x = R * Math.sin(th), z = -R * D * (1 - Math.cos(th));
-          el.style.opacity = String(r2(Math.min(1, (1.45 - a) * 2.5) * ie));
-          if (k.shade) k.shade.style.opacity = String(r2(Math.min(0.45, a * 0.3)));
-          el.style.transform = 'translate3d(' + r2(x - u) + 'px,0,' + r2(z - (1 - ie) * 900) + 'px) rotateY(' + r2(th * 1000) / 1000 + 'rad)';
-        }
-        if (this.cur) this.cur.style.transform = 'translate(' + this.mx + 'px,' + this.my + 'px)';
-      }
-      const dBA = this.baTarget - this.baPos;
-      if (Math.abs(dBA) > 0.02 || !this.baInit) {
-        this.baInit = true;
-        this.baPos = Math.abs(dBA) > 0.02 ? this.baPos + dBA * 0.16 : this.baTarget;
-        const p = this.baPos;
-        if (this.baBefore) this.baBefore.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-        if (this.baLine) this.baLine.style.left = p + '%';
-        if (this.baBL) this.baBL.style.opacity = String(Math.min(1, p / 15));
-        if (this.baAL) this.baAL.style.opacity = String(Math.min(1, (100 - p) / 15));
-      }
-      const dPV = this.pvTarget - this.pvPos;
-      if (Math.abs(dPV) > 0.02 || !this.pvInit) {
-        this.pvInit = true;
-        this.pvPos = Math.abs(dPV) > 0.02 ? this.pvPos + dPV * 0.16 : this.pvTarget;
-        const clip = 'inset(0 ' + (100 - this.pvPos) + '% 0 0)';
-        for (const el of this.pvBs) { if (el.isConnected) el.style.clipPath = clip; else this.pvBs.delete(el); }
-        if (this.pvLine) this.pvLine.style.left = this.pvPos + '%';
-      }
-      this.raf = requestAnimationFrame(tick);
-    };
-    this.raf = requestAnimationFrame(tick);
-  }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); if (this.ro) this.ro.disconnect(); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('keydown', this.onKey); window.removeEventListener('touchstart', this.onKey); }
-  renderVals() {
-    const lang = this.state.lang, t0 = T[lang];
-    const n2 = (i) => String(i + 1).padStart(2, '0');
-    const t = Object.assign({}, t0, {
-      tags: t0.tags.map((v) => ({ v })),
-      bullets: t0.bullets.map((v) => ({ v })),
-      services: t0.services.map(([h, p], i) => ({ n: n2(i), h, p })),
-      exp: t0.exp.map(([y, r, m]) => ({ y, r, m })),
-      kFacts: t0.kFacts.map((v) => ({ v })),
-      pvBen: t0.pvBen.map(([h, p], i) => ({ n: n2(i), h, p }))
-    });
-    const covers = [
-      ['img/6e8b4687fcf90bfc5d4368cae07ffea7.webp', 'Komplekt'],
-      ['img/e92d84ccafb6bcac72c546ee4455cced.webp', 'Mascot'],
-      ['img/03aeacceea1d1b681482448364dcce5a.webp', 'Portwest'],
-      ['img/5e547e08b6c44c1525ffdb2138dee48d.webp', 'Strauss'],
-      ['img/d116072bb16b447fab3501d0e1fdab54.webp', 'Helly Hansen']
-    ];
-    const one = covers.map(([src, name]) => ({ src, label: name + '\n' + t0.cover, pos: 'center', alt: name + ' ' + t0.cover }));
-    const items = one.concat(one);
-    const pvI = this.state.pv, cur = PV[pvI];
-    const model = (p) => (lang === 'uk' && p.brand === 'Komplekt') ? 'Портовик' : p.model;
-    return {
-      t,
-      proc: Object.fromEntries(Object.entries(t0.proc).map(([k, p]) => [k, { task: p.task, result: p.result, ai: p.ai || t0.aiNote, tools: p.tools.map((v) => ({ v })), steps: p.steps.map(([h, q], i) => ({ n: n2(i), h, p: q })) }])),
-      flyers: t0.flyers.map(([h, p], i) => ({ n: n2(i), h, p, alt: h + ': ' + t0.flyAlt, src: ['img/d42094dde15e7973169971fae532e167.webp', 'img/866076c5f299434fcc7a89a4e3d67e23.webp', 'img/6843fa8cc8b92a4e3538814487f9bab3.webp', 'img/236016275fe073e17f73790fa76e5495.webp'][i] })),
-      rootCls: lang === 'uk' ? 'ua' : lang,
-      enCls: lang === 'en' ? 'on' : '', uaCls: lang === 'uk' ? 'on' : '',
-      enOn: lang === 'en' ? 'true' : 'false', uaOn: lang === 'uk' ? 'true' : 'false',
-      deCls: lang === 'de' ? 'on' : '', deOn: lang === 'de' ? 'true' : 'false',
-      setEn: this.setEn, setUa: this.setUa, setDe: this.setDe,
-      reel: items.concat(items),
-      sites: [
-        ['Blåkläder', 'EN', 'img/22381e495aa6f9548a98526f3c9e8d18.webp'],
-        ['Portwest', 'EN', 'img/a4e69589d5102ab69ab1f28c0842669a.webp'],
-        ['Strauss', 'EN', 'img/1a29aa9258e9d9c227e0bf74cd0497c3.webp'],
-        ['Würth MODYF', 'EN', 'img/6f427cd9ca70ac8b6300d5a44c81580c.webp'],
-        ['Helly Hansen Workwear', 'EN', 'img/031270d1bee5fc5363ecc7e7c328a8c2.webp'],
-        ['Oxwork', 'EN', 'img/84cd37165add971d54735125ad6d2593.webp'],
-        ['MASCOT', 'EN', 'img/5606b3fd01543c8204d9fc314f38916a.webp'],
-        ['Proforto', 'EN', 'img/f5325465cbd981e704d42b11ebc9af3f.webp'],
-        ['Delta Plus', 'UA', 'img/879d71d7f66d21f21c9b334c9d1d33b4.webp'],
-        ['CERVA', 'UA', 'img/8cdb5d81a86d31aaa14e3553c1536023.webp']
-      ].map(([title, l, src], i) => ({ n: String(i + 2).padStart(2, '0'), title, src, alt: title + ' ' + t0.siteAlt, meta: t0.siteMeta + ' · ' + l })),
-      pvTabs: PV.map((p, i) => ({
-        label: i === pvI ? (p.brand + ' / ' + model(p)) : p.brand,
-        cls: i === pvI ? 'tab on' : 'tab', sel: i === pvI ? 'true' : 'false', pick: this.pick[i]
-      })),
-      pvLayers: PV.map((p, i) => ({
-        before: p.before, after: p.after, op: i === pvI ? 1 : 0, hid: i === pvI ? 'false' : 'true',
-        beforeAlt: p.brand + ' ' + model(p) + ': ' + t0.pvSupplier, afterAlt: p.brand + ' ' + model(p) + ': ' + t0.pvInfo
-      })),
-      pvCount: n2(pvI) + ' / ' + n2(PV.length - 1),
-      pvCaption: cur.brand.toUpperCase() + ' ' + model(cur).toUpperCase() + ' / ' + t0.pvCat[pvI],
-      setPV: this.setPV, setPVB: this.setPVB, setPVLine: this.setPVLine,
-      pvDown: this.pvDown, pvMove: this.pvMove, pvUp: this.pvUp, pvInput: this.pvInput,
-      setWrap: this.setWrap, setTrack: this.setTrack, setCursor: this.setCursor, setLabel: this.setLabel,
-      onMove: this.onMove, onLeave: this.onLeave, togglePause: this.togglePause,
-      nudgeBack: this.nudgeBack, nudgeFwd: this.nudgeFwd,
-      onTouchStart: this.onTouchStart, onTouchMove: this.onTouchMove, onTouchEnd: this.onTouchEnd,
-      setBA: this.setBA, setBefore: this.setBefore, setLine: this.setLine, setBLbl: this.setBLbl, setALbl: this.setALbl,
-      baDown: this.baDown, baMove: this.baMove, baUp: this.baUp, baInput: this.baInput,
-      goWeb: this.goWeb, goGraphic: this.goGraphic, goSteikon: this.goSteikon, goKomplekt: this.goKomplekt, goConcepts: this.goConcepts, goWork: this.goWork, goAbout: this.goAbout, goContact: this.goContact,
-      pauseLabel: this.state.paused ? t0.play : t0.pause
-    };
-  }
-}
-</script>
+  <dialog id="viewer" aria-labelledby="view-title" aria-describedby="view-sub">
+    <div class="scrim"></div>
+    <div id="viewer-content">
+      <div class="canvas"></div>
+      <div class="viewer-tools">
+        <button type="button" class="circle" id="zoom" data-label="zoom" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-in"></use></svg></button>
+        <button type="button" class="circle" id="dismiss" data-label="close" aria-label="Close gallery"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="viewer-info">
+        <button type="button" class="circle" id="view-prev" data-label="backImage" aria-label="Previous image"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></button>
+        <div class="view-label" aria-live="polite">
+          <strong id="view-title"></strong>
+          <span id="view-sub"></span>
+        </div>
+        <button type="button" class="circle" id="view-next" data-label="nextImage" aria-label="Next image"><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
