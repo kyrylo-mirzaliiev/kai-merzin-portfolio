@@ -262,7 +262,7 @@
     if (animate && !isDragging) appear($('.reel-info'), 5, 250);
   }
   // The reel turns by itself. Over a mouse the speed follows the pointer, a finger drags it and lets go with momentum.
-  let vel = 0, hover = null, lastTime = 0, frameId = 0;
+  let vel = 0, hover = null, lastTime = 0, frameId = 0, lastScrollY = 0;
   const cursor = document.createElement('div');
   cursor.className = 'speed-cursor';
   cursor.setAttribute('aria-hidden', 'true');
@@ -274,7 +274,9 @@
     const dt = lastTime ? Math.min(.05, (time - lastTime) / 1000) : .016;
     lastTime = time;
     const awake = onScreen && !document.hidden && !viewer.open;
-    if (awake && !isDragging && !position.busy) {
+    const fast = Math.abs(scrollY - lastScrollY) > 24;  // the page itself is being flung: leave the reel alone for those frames
+    lastScrollY = scrollY;
+    if (awake && !fast && !isDragging && !position.busy) {
       const base = playing && !reduce.matches ? 36 : 0;
       vel += ((hover ?? base) - vel) * (1 - Math.pow(.95, dt * 60));
       if (Math.abs(vel) > .05) position.set(position.x + vel * dt / pitch);
@@ -927,6 +929,19 @@
       if (!frame) frame = requestAnimationFrame(run);
     }, {passive: false});
     addEventListener('scroll', () => { if (!frame) goal = now = scrollY; }, {passive: true});
+  }
+  // Pictures are fetched and decoded well before they scroll into view, so a fast fling never waits for them.
+  if ('IntersectionObserver' in window) {
+    const warm = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const img = entry.target;
+        warm.unobserve(img);
+        img.loading = 'eager';
+        if (img.decode) img.decode().catch(() => {});
+      }
+    }, {rootMargin: '2500px 0px'});
+    all('img[loading=lazy]').forEach(img => warm.observe(img));
   }
   reduce.addEventListener('change', () => {
     if (reduce.matches) playback(false);
