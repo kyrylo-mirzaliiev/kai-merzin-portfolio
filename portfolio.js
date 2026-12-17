@@ -32,6 +32,7 @@
     const omega = 2 * Math.PI / response;
     const s = {
       x: initial, v: 0, goal: initial,
+      get busy() { return frame !== 0; },
       stop() { cancelAnimationFrame(frame); frame = 0; done = null; },
       set(value) {
         this.stop();
@@ -207,21 +208,35 @@
   let width = cards[0].offsetWidth, active = 0, playing = false, onScreen = true;
   let clock, dragFrom = 0, wheelEnd, wheelTime = 0, wheelVelocity = 0;
   let isDragging = false;
+  // A turning cylinder of covers: the old reel's geometry. Cards sit on a circle and
+  // fade and darken towards the sides.
+  const GAP = 18, DEPTH = 1.1;
+  let pitch = width + GAP, radius = 600;
+  const shown = cards.map(() => null);
+  function measureReel() {
+    width = cards[0].offsetWidth || width;
+    pitch = width + GAP;
+    radius = Math.max(stage.clientWidth * .6, width / .37);
+  }
   function paintReel(pos) {
+    const loop = n * pitch, off = pos * pitch;
+    let near = 0, nearDist = Infinity;
     cards.forEach((card, i) => {
-      const d = dist(i - pos, n), a = Math.abs(d);
-      const x = width * (.702*d + .286*Math.tanh(1.5*d));
-      const scale = 1 - .30 * (1 - 1/(1 + .91*a*a));
-      const tilt = 39 * Math.tanh(.81*d);
-      const alpha = clamp((2.99 - a) * 1.7, 0, 1);
-      card.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0) perspective(' + (width*4.2) + 'px) rotateY(' + tilt.toFixed(2) + 'deg) scale(' + scale.toFixed(5) + ')';
-      card.style.zIndex = String(10 - Math.round(a * 2));
-      card.style.opacity = alpha;
-      card.style.pointerEvents = alpha < .5 ? 'none' : '';
+      let u = ((i * pitch - off) % loop + loop) % loop;
+      if (u > loop / 2) u -= loop;
+      const th = u / radius, a = Math.abs(th);
+      if (Math.abs(u) < nearDist) { nearDist = Math.abs(u); near = i; }
+      const visible = a <= 1.45;
+      if (visible !== shown[i]) { card.style.visibility = visible ? 'visible' : 'hidden'; shown[i] = visible; }
+      if (!visible) return;
+      const x = radius * Math.sin(th), z = -radius * DEPTH * (1 - Math.cos(th));
+      card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) rotateY(' + th.toFixed(4) + 'rad)';
+      card.style.zIndex = String(100 - Math.round(a * 60));
+      card.style.opacity = Math.min(1, (1.45 - a) * 2.5).toFixed(3);
+      card.style.setProperty('--shade', Math.min(.45, a * .3).toFixed(3));
     });
-    const index = mod(Math.round(pos), n);
-    if (active !== index) {
-      active = index;
+    if (active !== near) {
+      active = near;
       updateCaption(true);
     }
   }
@@ -246,10 +261,41 @@
     type.textContent = t[dataset.type];
     if (animate && !isDragging) appear($('.reel-info'), 5, 250);
   }
-  function autoplay() {
-    clearTimeout(clock);
-    if (playing && onScreen && !document.hidden) clock = setTimeout(() => step(1, true), 4600);
+  // The reel turns by itself. Over a mouse the speed follows the pointer, a finger drags it and lets go with momentum.
+  let vel = 0, hover = null, lastTime = 0, frameId = 0;
+  const cursor = document.createElement('div');
+  cursor.className = 'speed-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML = '<span></span>';
+  stage.append(cursor);
+  const cursorText = cursor.firstChild;
+  function drift(time) {
+    frameId = 0;
+    const dt = lastTime ? Math.min(.05, (time - lastTime) / 1000) : .016;
+    lastTime = time;
+    const awake = onScreen && !document.hidden && !viewer.open;
+    if (awake && !isDragging && !position.busy) {
+      const base = playing && !reduce.matches ? 36 : 0;
+      vel += ((hover ?? base) - vel) * (1 - Math.pow(.95, dt * 60));
+      if (Math.abs(vel) > .05) position.set(position.x + vel * dt / pitch);
+    }
+    if (awake && (playing || hover !== null || Math.abs(vel) > .5 || position.busy || isDragging)) frameId = requestAnimationFrame(drift);
+    else lastTime = 0;
   }
+  function autoplay() {
+    if (!frameId && onScreen && !document.hidden) frameId = requestAnimationFrame(drift);
+  }
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || isDragging) return;
+    const box = stage.getBoundingClientRect();
+    const k = Math.max(-1, Math.min(1, ((e.clientX - box.left) / box.width - .5) * 2));
+    hover = (.6 + k * 16) * 60;
+    cursorText.textContent = k < -.15 ? t.slower : t.faster;
+    cursor.style.transform = 'translate(' + (e.clientX - box.left) + 'px,' + (e.clientY - box.top) + 'px)';
+    cursor.classList.add('on');
+    autoplay();
+  });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = null; cursor.classList.remove('on'); } });
   function playback(value) {
     playing = value;
     name(play, playing ? t.pause : t.play);
@@ -267,41 +313,37 @@
     position.to(target, velocity);
     autoplay();
   }
-  function step(direction, auto = false) {
-    if (!auto) playback(false);
+  function step(direction) {
     go(Math.round(position.goal) + direction);
   }
   function select(index) {
     playback(false);
     go(position.x + dist(index - position.x, n));
   }
-  function land(speed) {
-    const velocity = clamp(speed, -7, 7);
-    const projection = velocity / 1000 * .995 / (1 - .995);
-    go(Math.round(position.x + clamp(projection, -1.15, 1.15)), velocity);
+  function land(pxPerSecond) {
+    vel = clamp(pxPerSecond, -3000, 3000);
+    autoplay();
   }
   dragSurface(stage, {
     down() {
       clearTimeout(wheelEnd);
-      playback(false);
       position.stop();
+      vel = 0;
       dragFrom = position.x;
     },
     start() { isDragging = true; stage.classList.add('dragging'); },
-    move(x) { position.set(dragFrom - x / width); },
-    end(vx) { isDragging = false; stage.classList.remove('dragging'); land(-vx / width); },
-    tap() { go(Math.round(position.x)); }
+    move(x) { position.set(dragFrom - x / pitch); },
+    end(vx) { isDragging = false; stage.classList.remove('dragging'); land(-vx); }
   });
   stage.addEventListener('wheel', e => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.ctrlKey || isDragging || reduce.matches) return;
     e.preventDefault();
-    playback(false);
-    const shift = e.deltaX * (e.deltaMode ? 16 : 1) / width;
-    position.set(position.x + shift);
+    const shift = e.deltaX * (e.deltaMode ? 16 : 1);
+    position.set(position.x + shift / pitch);
     wheelVelocity = shift * 1000 / Math.max(12, e.timeStamp - wheelTime);
     wheelTime = e.timeStamp;
     clearTimeout(wheelEnd);
-    wheelEnd = setTimeout(() => land(wheelVelocity), 84);
+    wheelEnd = setTimeout(() => land(wheelVelocity), 60);
   }, {passive:false});
   $('#prev').onclick = () => step(-1);
   $('#next').onclick = () => step(1);
@@ -313,11 +355,15 @@
     else step(e.key === 'ArrowRight' ? 1 : -1);
   });
   stage.classList.add('ready');
+  measureReel();
   paintReel(0);
-  new ResizeObserver(([entry]) => {
-    width = entry.contentRect.width;
+  if (!reduce.matches) playback(true);
+  new ResizeObserver(() => {
+    measureReel();
     paintReel(position.x);
   }).observe(cards[0]);
+  measureReel();
+  paintReel(position.x);
   if (!location.hash) {
     appear($('.intro'), 8, 460);
     appear(reel, 8, 460, 40);
@@ -733,6 +779,8 @@
     slideX.set(start);
     resetZoom(true);
     flight.set(0);
+    lockY = scrollY;
+    document.documentElement.style.setProperty('--lock', -lockY + 'px');
     document.documentElement.classList.add('viewing');
     viewer.showModal();
     measureOrigin();
@@ -741,6 +789,15 @@
     $('#dismiss').focus({preventScroll:true});
     reopen();
   }
+  let lockY = 0;
+  function unlockPage() {
+    const root = document.documentElement;
+    if (!root.classList.contains('viewing')) return;
+    root.classList.remove('viewing');
+    root.style.removeProperty('--lock');
+    window.scrollTo({top: lockY, behavior: 'instant'});
+  }
+  viewer.addEventListener('close', unlockPage);
   function closeViewer() {
     if (closing || !viewer.open) return;
     closing = true;
@@ -752,7 +809,7 @@
       if (returnTo?.classList.contains('cover')) returnTo = cards[active];
       if (group === 'concept' && returnTo !== proof) returnTo = index[showing];
       viewer.close();
-      document.documentElement.classList.remove('viewing');
+      unlockPage();
       returnTo?.focus({preventScroll:true});
       if (group === 'concept' && returnTo?.matches(':focus-visible') && returnTo !== proof) {
         returnTo.scrollIntoView({block:'nearest', behavior:'instant'});
