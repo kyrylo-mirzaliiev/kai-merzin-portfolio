@@ -183,9 +183,11 @@
       else item.removeAttribute('aria-current');
     });
   }
-  window.addEventListener('resize', watchHeader);
-  new ResizeObserver(watchHeader).observe(document.body);
-  window.addEventListener('scroll', watchHeader, {passive:true});
+  let headerFrame = 0;
+  const queueHeader = () => { if (!headerFrame) headerFrame = requestAnimationFrame(() => { headerFrame = 0; watchHeader(); }); };
+  window.addEventListener('resize', queueHeader);
+  new ResizeObserver(queueHeader).observe(document.body);
+  window.addEventListener('scroll', queueHeader, {passive:true});
   watchHeader();
   for (const section of all('details')) {
     section.addEventListener('toggle', () => {
@@ -837,6 +839,38 @@
   all('[data-gallery]').forEach(entry => bindImage(entry, () => entry));
   bindImage(feature, () => cards[active]);
   bindImage(proof, () => index[showing]);
+
+  // Smooth wheel scrolling for mice. Touch screens and trackpads keep their native momentum.
+  if (!reduce.matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const root = document.scrollingElement;
+    let goal = scrollY, now = scrollY, frame = 0, before = 0;
+    const limit = () => root.scrollHeight - innerHeight;
+    const inner = el => {
+      if (el.closest('dialog[open]')) return true;
+      for (; el && el !== root && el !== document.body; el = el.parentElement) {
+        const y = getComputedStyle(el).overflowY;
+        if ((y === 'auto' || y === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+      }
+      return false;
+    };
+    const run = time => {
+      const dt = Math.min(50, time - before || 16);
+      before = time;
+      now += (goal - now) * (1 - Math.exp(-dt / 85));
+      if (Math.abs(goal - now) < .5) { now = goal; frame = 0; } else frame = requestAnimationFrame(run);
+      window.scrollTo({top: now, behavior: 'instant'});
+    };
+    addEventListener('wheel', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.deltaX || !e.deltaY || inner(e.target)) return;
+      const wheel = e.deltaMode === 1 || (e.deltaMode === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 50);
+      if (!wheel) return;
+      e.preventDefault();
+      if (!frame) { goal = now = scrollY; before = 0; }
+      goal = Math.max(0, Math.min(limit(), goal + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
+      if (!frame) frame = requestAnimationFrame(run);
+    }, {passive: false});
+    addEventListener('scroll', () => { if (!frame) goal = now = scrollY; }, {passive: true});
+  }
   reduce.addEventListener('change', () => {
     if (reduce.matches) playback(false);
     position.set(Math.round(position.goal));

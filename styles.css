@@ -578,3 +578,6 @@ html.viewing { overflow: hidden }
   #masthead.scrolled::before { border-bottom: 1px solid currentColor }
 }
 
+
+html { scroll-padding-top: var(--bar, 4rem) }
+.cover { will-change: transform }
