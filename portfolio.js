@@ -106,6 +106,8 @@
       handlers.move(x, y);
     });
     function finish(e) {
+      // On touch the browser first captures the pointer for the tapped child; releasing that capture bubbles up here and must not end the drag.
+      if (e.type === 'lostpointercapture' && e.target !== el) return;
       if (!p || e.pointerId !== p.id) return;
       const a = p;
       p = null;
